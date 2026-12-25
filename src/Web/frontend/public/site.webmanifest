@@ -1,6 +1,9 @@
 {
   "name": "Đặng Vỹ Khôi Portfolio",
   "short_name": "VyKhoi",
+  "description": "Personal website of Dang Vy Khoi — .NET Backend Engineer, side projects including ChickenNote, and the Sigma Cat AI assistant.",
+  "categories": ["developer", "portfolio"],
+  "orientation": "any",
   "icons": [
     {
       "src": "/favicon-48x48.png?v=2",

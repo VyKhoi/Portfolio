@@ -7,98 +7,102 @@
       "vi": "https://note.dangvykhoi.com/vi"
     },
     "image": {
-      "en": "/projects/chickennote-en.webp?v=1",
-      "vi": "/projects/chickennote-vi.webp?v=1"
+      "en": "/projects/chickennote-en.webp?v=2",
+      "vi": "/projects/chickennote-vi.webp?v=2"
     },
     "thumb": {
-      "en": "/projects/chickennote-en-800.webp?v=1",
-      "vi": "/projects/chickennote-vi-800.webp?v=1"
+      "en": "/projects/chickennote-en-800.webp?v=2",
+      "vi": "/projects/chickennote-vi-800.webp?v=2"
     },
     "schemaType": "WebApplication",
     "ogImage": {
-      "en": "/projects/chickennote-en-og.jpg",
-      "vi": "/projects/chickennote-vi-og.jpg"
+      "en": "/projects/chickennote-en-og.jpg?v=2",
+      "vi": "/projects/chickennote-vi-og.jpg?v=2"
     },
     "copy": {
       "en": {
         "name": "ChickenNote",
-        "kind": "Online notepad",
-        "summary": "Online notes with no account. Pick a name, type, and the same page shows up on every device that opens that name.",
-        "tagline": "A note page you open by name. Type on your computer, and it is already on your phone.",
-        "role": "Idea, product decisions, testing, running it. AI wrote most of the code.",
+        "kind": "Rich-text online workspace",
+        "summary": "Free no-sign-up online workspace: Word-style formatting, tables, checklists, custom tab backgrounds, free-click images, drawing, offline sync, E2EE groups, and one-click PDF export.",
+        "tagline": "More than a plain-text notepad — open any URL name for a full real-time workspace across desktop and phone.",
+        "role": "Idea, product design, QA testing, self-hosted ops. Built rapidly with AI assistance.",
         "linkLabel": "Open ChickenNote",
         "sections": [
           {
             "title": "The problem",
-            "text": "Moving a bit of text between my computer and my phone was always clumsy: a link, a log line, a screenshot. I would message it to myself, or sign in to some app first. I wanted something I could open in two seconds on any device, without signing up."
+            "text": "Moving notes, links, logs, or screenshots between computer and phone was always clumsy, and plain-text pads like Dontpad stop short as soon as you need formatting, tables, images, backgrounds, drawings, or offline reliability. I wanted something that opens in two seconds with zero sign-up yet still feels like a full modern workspace."
           },
           {
-            "title": "The idea",
-            "text": "Every note page has a name. Open note.dangvykhoi.com/your-name, type, and anyone who opens the same name sees the same page, live. No account, no email. If the page matters, put a password on it.",
+            "title": "What ChickenNote can do now",
+            "text": "Open note.dangvykhoi.com/your-name and you get an instant multi-note workspace—no account, no email, synced live via SSE. Keep it minimal when taking quick notes, or expand the toolbar whenever you need rich document tools.",
             "points": [
-              "Keeps working when the connection drops, and syncs once it is back.",
-              "Several people can edit the same page at once, even draw on it together.",
-              "Share a single page with its own link, read-only or editable, without giving away the name.",
-              "Locked groups are encrypted on your device, so the server never sees that text.",
-              "Notes never show up on Google."
+              "Expandable Word-style ribbon: fonts, sizes, text colors, highlights, H1–H3, quotes, alignment, line spacing, sub/sup, case transform, Find & Replace, live word count.",
+              "Editable tables (Tab navigation, add/delete rows & columns), interactive checklists, callout boxes, dividers, safe links, and developer log/JSON blocks.",
+              "Custom per-tab backgrounds (Page BG): solid colors, gradient presets, or uploaded wallpaper images with adjustable opacity and blur sliders.",
+              "Direct one-click multi-sheet PDF export generated in the browser: cover index plus one formatted A4 sheet per note tab.",
+              "Free-click canvas for typing and pasting images right where you click (auto-compressed to WebP, EXIF/GPS removed, drag & resize, fullscreen view) plus live synced freehand drawing.",
+              "Real-time multi-user editing with 3-way merge (even on formatted lines), offline-first PWA caching, 3-day Trash & History, and self-destruct TTL timers.",
+              "Privacy & support: optional PBKDF2 code passwords, client-side E2EE locked groups, single-note view/edit share links, 5 themes, 6 languages with auto-detection (EN, ES, HI, JA, PT, VI), and direct Support chat with unread badge."
             ]
           },
           {
             "title": "How it was made",
-            "text": "Honestly: vibe coded. I described what I wanted, AI wrote most of the code, and I tested it, pushed back and decided what stays. My part is the idea, the small details, and keeping it running on my own server at home."
+            "text": "Zero-dependency Go backend (Clean Architecture, SSE, libwebp optimization) with embedded vanilla HTML/CSS/ES modules and client-side PDF generation—self-hosted on my home server via Docker, Nginx, Cloudflare, and automated GitHub Actions."
           },
           {
             "title": "What I learned",
             "points": [
-              "The small things take the longest: undo, pasting, two phones typing at the same time.",
-              "Free and open to everyone means setting limits from day one: 30 MB per name, and pages nobody opens for 90 days get cleaned up.",
-              "AI types fast, but deciding what to build and checking that it really works is still my job."
+              "Rich cross-feature interactions are the hardest part: concurrent 3-way merging on formatted lines, protecting tables/callouts during image pastes, undo/redo stacks, and offline resync.",
+              "Free public apps need limits and privacy built in from day one: 30 MB per code, 90-day inactive cleanup, EXIF stripping, noindex workspaces, and E2EE groups.",
+              "Shipping fast with AI still requires deep code review, multi-browser stress testing, and strict security boundaries."
             ]
           }
         ],
-        "seoTitle": "ChickenNote, an online notepad with no account | Dang Vy Khoi",
-        "seoDescription": "ChickenNote is a free online notepad by Dang Vy Khoi: pick a name, type, and the page syncs live between your computer and phone. The idea and how it was made.",
-        "imageAlt": "ChickenNote home page: a free online notepad for your computer and phone"
+        "seoTitle": "ChickenNote — Free Online Notepad, Tables & PDF Export | Dang Vy Khoi",
+        "seoDescription": "Free no-sign-up real-time workspace by Dang Vy Khoi: Word-style ribbon, tables, checklists, tab backgrounds, drawing, images, offline sync, E2EE groups, and PDF export.",
+        "imageAlt": "ChickenNote: free real-time online rich-text notepad and workspace with tables, drawing, backgrounds, and PDF export"
       },
       "vi": {
         "name": "ChickenNote",
-        "kind": "Ghi chú online",
-        "summary": "Ghi chú online không cần tài khoản. Đặt một cái tên, gõ, và mọi thiết bị mở cùng tên đó đều thấy cùng một trang.",
-        "tagline": "Trang ghi chú mở bằng một cái tên. Gõ trên máy tính, mở điện thoại là đã thấy.",
-        "role": "Ý tưởng, quyết định sản phẩm, test và vận hành. Phần lớn code do AI viết.",
+        "kind": "Không gian ghi chú đa năng",
+        "summary": "Ghi chú online miễn phí không tài khoản: công cụ như Word, bảng, checklist, màu & ảnh nền từng tab, dán ảnh click tự do, vẽ tay, offline, E2EE và tải PDF nhiều trang.",
+        "tagline": "Không chỉ là notepad chữ thuần — mở một tên URL là có ngay workspace thời gian thực cho máy tính và điện thoại.",
+        "role": "Ý tưởng, thiết kế sản phẩm, kiểm thử và vận hành self-host. Có AI hỗ trợ viết code.",
         "linkLabel": "Mở ChickenNote",
         "sections": [
           {
             "title": "Vấn đề",
-            "text": "Chuyển một chút chữ giữa máy tính và điện thoại lúc nào cũng lỉnh kỉnh: một cái link, một dòng log, một tấm ảnh chụp màn hình. Tôi hay phải nhắn cho chính mình, hoặc đăng nhập vào app nào đó trước. Tôi muốn một thứ mở lên trong hai giây, ở máy nào cũng được, không cần đăng ký."
+            "text": "Chuyển chữ, link, log hay ảnh chụp giữa máy tính và điện thoại luôn lỉnh kỉnh, còn mấy trang notepad chữ thuần như Dontpad thì thiếu hẳn định dạng, bảng biểu, ảnh, hình nền, vẽ tay hay khả năng dùng offline. Tôi muốn một công cụ mở lên trong 2 giây, không đăng ký nhưng đủ mạnh như workspace thật."
           },
           {
-            "title": "Ý tưởng",
-            "text": "Mỗi trang ghi chú có một cái tên. Mở note.dangvykhoi.com/ten-cua-ban, gõ, và ai mở cùng tên sẽ thấy cùng trang đó ngay lập tức. Không tài khoản, không email. Trang nào quan trọng thì đặt mật khẩu.",
+            "title": "ChickenNote hiện làm được gì",
+            "text": "Mở note.dangvykhoi.com/ten-cua-ban là có ngay workspace nhiều note — không tài khoản, không email, đồng bộ tức thì qua SSE. Mặc định gọn gàng để ghi nhanh, bung thanh công cụ ra là có đầy đủ đồ chơi soạn thảo.",
             "points": [
-              "Mất mạng vẫn dùng được, có mạng lại thì tự đồng bộ.",
-              "Nhiều người sửa cùng một trang một lúc, vẽ chung cũng được.",
-              "Chia sẻ riêng một trang bằng link riêng, chỉ xem hoặc được sửa, không lộ cái tên.",
-              "Nhóm note có khoá được mã hoá ngay trên máy bạn, máy chủ không bao giờ đọc được.",
-              "Ghi chú không bao giờ lên Google."
+              "Thanh công cụ mở rộng như Word: phông, cỡ chữ, màu chữ, highlight, H1–H3, trích dẫn, căn lề, giãn dòng, chỉ số trên/dưới, đổi hoa/thường, tìm & thay thế, đếm từ.",
+              "Bảng biểu chỉnh sửa trực tiếp (Tab qua ô, thêm/xoá dòng cột), checklist tương tác, hộp lưu ý callout, đường kẻ, link an toàn và khối Log/JSON.",
+              "Màu & ảnh nền riêng từng tab (Page BG): màu đơn, dải màu gradient hoặc ảnh tải lên kèm chỉnh độ mờ và độ nhòe.",
+              "Xuất thẳng file PDF nhiều trang một chạm ngay trên trình duyệt: trang mục lục và mỗi tab một trang A4 gọn nét.",
+              "Click tự do để gõ và dán ảnh đúng vị trí trỏ (tự nén WebP, xoá GPS, kéo & đổi cỡ, xem toàn màn hình) cùng tính năng vẽ tay đồng bộ trực tiếp.",
+              "Sửa chung thời gian thực với gộp 3 chiều (kể cả trên dòng có định dạng), dùng offline PWA, Thùng rác & Lịch sử 3 ngày, hẹn giờ tự xoá.",
+              "Bảo mật & hỗ trợ: mật khẩu mã PBKDF2, nhóm khoá mã hoá đầu cuối E2EE, link chia sẻ riêng từng tab (xem/sửa), 5 theme, 6 ngôn ngữ tự nhận diện (EN, ES, HI, JA, PT, VI) và chat Hỗ trợ trực tiếp báo tin chưa đọc qua Telegram."
             ]
           },
           {
             "title": "Cách làm",
-            "text": "Nói thẳng: vibe code. Tôi mô tả thứ mình muốn, AI viết phần lớn code, còn tôi test, cãi lại và quyết định cái gì được giữ. Phần của tôi là ý tưởng, các chi tiết nhỏ và giữ nó chạy ổn trên máy chủ tự dựng ở nhà."
+            "text": "Backend Go không phụ thuộc thư viện ngoài (Clean Architecture, SSE, tối ưu WebP bằng libwebp) nhúng sẵn Vanilla HTML/CSS/ES modules và bộ xuất PDF chạy tại trình duyệt — tự host trên máy chủ tại nhà qua Docker, Nginx, Cloudflare và GitHub Actions."
           },
           {
             "title": "Điều rút ra",
             "points": [
-              "Mấy thứ nhỏ lại tốn công nhất: hoàn tác, dán nội dung, hai điện thoại cùng gõ một lúc.",
-              "Miễn phí và mở cho mọi người thì phải đặt giới hạn ngay từ đầu: mỗi tên 30 MB, trang 90 ngày không ai mở sẽ được dọn.",
-              "AI gõ code rất nhanh, nhưng quyết định làm gì và kiểm tra nó chạy đúng vẫn là việc của tôi."
+              "Phần khó nhất là tương tác chồng chéo giữa các tính năng: gộp 3 chiều trên dòng có định dạng, dán ảnh cạnh bảng/callout, undo/redo và đồng bộ sau offline.",
+              "Dịch vụ công khai miễn phí phải tính sẵn giới hạn và riêng tư: 30 MB mỗi mã, tự dọn sau 90 ngày, xoá GPS ảnh, noindex mọi mã và nhóm khoá E2EE.",
+              "Dùng AI giúp làm rất nhanh, nhưng review sâu, test cực đoan nhiều trình duyệt và kiểm soát bảo mật vẫn là việc bắt buộc."
             ]
           }
         ],
-        "seoTitle": "ChickenNote, ghi chú online không cần tài khoản | Đặng Vỹ Khôi",
-        "seoDescription": "ChickenNote là trang ghi chú online miễn phí do Đặng Vỹ Khôi làm: đặt một cái tên, gõ, và trang đồng bộ ngay giữa máy tính với điện thoại. Ý tưởng và cách làm.",
-        "imageAlt": "Trang chủ ChickenNote: ghi chú online miễn phí cho máy tính và điện thoại"
+        "seoTitle": "ChickenNote — Note online miễn phí có bảng, vẽ tay & xuất PDF | Đặng Vỹ Khôi",
+        "seoDescription": "Workspace ghi chú online miễn phí không tài khoản của Đặng Vỹ Khôi: thanh công cụ như Word, bảng, checklist, nền từng tab, vẽ tay, offline, E2EE và xuất PDF nhiều trang.",
+        "imageAlt": "ChickenNote: không gian ghi chú online miễn phí có bảng, hình nền, vẽ tay và xuất PDF nhiều trang"
       }
     }
   },

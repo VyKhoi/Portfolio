@@ -66,11 +66,12 @@ public static class SeedData
             ProjectName = "ChickenNote",
             Highlights = new List<string>
             {
-                "Online notes with no account: open a name, type, and it syncs between phone and PC right away.",
-                "Keeps working offline and merges the changes when the connection is back.",
-                "Go backend and plain JavaScript frontend, running on my home server."
+                "Real-time online workspace with no sign-up: expandable Word-style ribbon, tables, checklists, callouts, and Find & Replace.",
+                "Custom per-tab backgrounds (colors, gradients, wallpapers with opacity/blur), free-click image placement (auto WebP, GPS stripped), freehand drawing, and one-click multi-sheet PDF export.",
+                "SSE 3-way merge sync (even on formatted lines), offline-first PWA, E2EE locked groups, single-note share links, 6 auto-detected languages, and Telegram-bridged Support chat.",
+                "Zero-dependency Go backend embedding vanilla JS, self-hosted at home with Docker."
             },
-            TechStack = new List<string> { "Go", "JavaScript", "SSE", "Docker", "Linux" },
+            TechStack = new List<string> { "Go", "JavaScript", "SSE", "PWA", "E2EE", "Docker", "Linux" },
             Order = 2
         }
     };
@@ -85,7 +86,8 @@ public static class SeedData
         new() { Key = "email", Label = "Email", ValueVi = "dangvykhoi@gmail.com", ValueEn = "dangvykhoi@gmail.com", Order = 6 },
         new() { Key = "phone", Label = "Phone and Zalo", ValueVi = "0931 314 792", ValueEn = "0931 314 792", Order = 7 },
         new() { Key = "website", Label = "Website", ValueVi = "dangvykhoi.com", ValueEn = "dangvykhoi.com", Order = 8 },
-        new() { Key = "sideProjects", Label = "Side projects", ValueVi = "ChickenNote (note.dangvykhoi.com, app ghi chú online) và website này, tự host trên server ở nhà", ValueEn = "ChickenNote (note.dangvykhoi.com, an online note app) and this website, self-hosted on his home server", Order = 9 },
+        new() { Key = "sideProjects", Label = "Side projects", ValueVi = "ChickenNote (note.dangvykhoi.com, không gian ghi chú online đa tính năng miễn phí) và website này, tự host trên server ở nhà", ValueEn = "ChickenNote (note.dangvykhoi.com, a free real-time rich-text online workspace and notepad with no sign-up) and this website, self-hosted on his home server", Order = 9 },
+        new() { Key = "chickennoteFeatures", Label = "ChickenNote features", ValueVi = "Không chỉ là notepad chữ thuần: thanh công cụ mở rộng như Word (phông, màu, H1-H3, tìm/thay thế), bảng biểu, checklist, callout, màu & ảnh nền riêng từng tab (chỉnh độ mờ/nhòe), dán ảnh click tự do (tự nén WebP, xoá GPS, kéo/đổi cỡ), vẽ tay realtime, xuất PDF nhiều trang một chạm, gộp 3 chiều khi nhiều người cùng sửa, dùng offline PWA, mật khẩu mã, nhóm khoá mã hoá E2EE, link chia sẻ 1 tab, 6 ngôn ngữ (EN, ES, HI, JA, PT, VI) và chat Hỗ trợ trực tiếp qua Telegram", ValueEn = "Much more than a plain-text notepad: expandable Word-style ribbon (fonts, colors, sizes, H1-H3, quotes, alignment, spacing, Find & Replace), editable tables, checklists, callouts, custom per-tab color/gradient/wallpaper backgrounds with opacity and blur, free-click image paste (auto WebP, EXIF/GPS stripped, drag/resize), live freehand drawing, one-click multi-sheet A4 PDF export, SSE real-time 3-way merge co-editing, offline-first PWA, 3-day Trash/History, code password, E2EE locked groups, single-note view/edit share links, 5 themes, 6 auto-detected languages (EN, ES, HI, JA, PT, VI), and direct Telegram-bridged Support chat", Order = 10 },
     };
 
     public static async Task InitializeAsync(IServiceProvider serviceProvider)

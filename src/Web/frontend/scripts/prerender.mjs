@@ -169,7 +169,42 @@ function projectPage(project, lang) {
         description: c.summary,
         author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Đặng Vỹ Khôi', url: SITE },
         ...(project.schemaType === 'WebApplication'
-          ? { applicationCategory: 'ProductivityApplication', operatingSystem: 'Web', isAccessibleForFree: true }
+          ? {
+              applicationCategory: 'ProductivityApplication',
+              operatingSystem: 'Web, Windows, macOS, Linux, Android, iOS',
+              inLanguage: ['en', 'vi', 'es', 'pt', 'ja', 'hi'],
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              ...(project.slug === 'chickennote'
+                ? {
+                    featureList: lang === 'vi'
+                      ? [
+                          'Không cần đăng ký — đặt tên URL bất kỳ để mở ngay workspace nhiều note',
+                          'Thanh công cụ mở rộng như Word: phông, cỡ chữ, màu chữ, highlight, H1–H3, trích dẫn, căn lề, giãn dòng, tìm & thay thế',
+                          'Bảng biểu chỉnh sửa trực tiếp, checklist tương tác, hộp lưu ý callout, đường kẻ, link an toàn và khối Log/JSON',
+                          'Màu & ảnh nền riêng từng tab: màu đơn, dải màu gradient hoặc ảnh tải lên kèm chỉnh độ mờ và độ nhòe',
+                          'Xuất thẳng file PDF A4 nhiều trang một chạm (trang mục lục và mỗi tab một trang riêng)',
+                          'Click tự do: bấm đâu dán ảnh đúng đó (tự nén WebP, xoá GPS, kéo & đổi cỡ) cùng vẽ tay đồng bộ trực tiếp',
+                          'Sửa chung thời gian thực qua SSE với gộp 3 chiều kể cả trên dòng có định dạng',
+                          'Dùng offline PWA, Thùng rác & Lịch sử 3 ngày và hẹn giờ tự xoá',
+                          'Mật khẩu mã PBKDF2, nhóm khoá mã hoá đầu cuối E2EE và link chia sẻ riêng từng note (xem/sửa)',
+                          '5 giao diện, 6 ngôn ngữ tự nhận diện (EN, ES, HI, JA, PT, VI) và chat Hỗ trợ trực tiếp qua Telegram có chấm báo tin chưa đọc',
+                        ]
+                      : [
+                          'No sign-up — pick any URL code for an instant multi-note workspace',
+                          'Expandable Word-style ribbon: fonts, sizes, colors, highlights, H1–H3, quotes, alignment, spacing, Find & Replace',
+                          'Editable tables, interactive checklists, callout boxes, dividers, safe links, and log/JSON blocks',
+                          'Custom per-tab backgrounds: solid colors, gradients, and wallpaper images with opacity and blur',
+                          'One-click multi-sheet A4 PDF export (cover index plus one sheet per tab)',
+                          'Free-click canvas with cursor-aligned image paste (WebP, EXIF/GPS removed, drag & resize) and live freehand drawing',
+                          'Real-time SSE collaborative editing with 3-way merge even on formatted lines',
+                          'Offline-first PWA caching, 3-day Trash & History, and self-destruct TTL timers',
+                          'PBKDF2 code passwords, client-side E2EE locked groups, and single-note view/edit share links',
+                          '5 themes, 6 auto-detected languages (EN, ES, HI, JA, PT, VI), and Telegram-bridged direct Support chat with unread badge',
+                        ],
+                  }
+                : {}),
+            }
           : {}),
       },
     ],

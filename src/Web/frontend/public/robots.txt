@@ -1,6 +1,7 @@
 # robots.txt for https://dangvykhoi.com
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /login

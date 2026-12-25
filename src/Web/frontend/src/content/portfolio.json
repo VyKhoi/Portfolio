@@ -35,19 +35,23 @@
       "projectName": "ChickenNote",
       "projectNameEn": "ChickenNote",
       "highlights": [
-        "Trang ghi chú online không cần tài khoản: mở một cái tên, gõ, và chữ đồng bộ ngay giữa điện thoại với máy tính.",
-        "Vẫn dùng được khi mất mạng và tự gộp thay đổi khi có mạng lại.",
-        "Backend Go, frontend JavaScript thuần."
+        "Không gian ghi chú online thời gian thực không cần tài khoản: thanh công cụ mở rộng như Word, bảng biểu, checklist, callout, tìm & thay thế.",
+        "Màu & ảnh nền riêng từng tab (chỉnh độ mờ/nhòe), dán ảnh đúng vị trí click tự do (tự nén WebP, xoá GPS), vẽ tay và xuất PDF nhiều trang một chạm.",
+        "Đồng bộ SSE gộp 3 chiều kể cả trên dòng có định dạng, dùng offline PWA, nhóm khoá mã hoá đầu cuối E2EE, link chia sẻ từng tab, 6 ngôn ngữ tự nhận diện và chat Hỗ trợ qua Telegram.",
+        "Backend Go (0 thư viện ngoài) nhúng Vanilla JS, tự host trên server ở nhà bằng Docker."
       ],
       "highlightsEn": [
-        "Online notes with no account: open a name, type, and it syncs between phone and PC right away.",
-        "Keeps working offline and merges the changes when the connection is back.",
-        "Go backend and plain JavaScript frontend."
+        "Real-time online workspace with no sign-up: expandable Word-style ribbon, tables, checklists, callouts, and Find & Replace.",
+        "Custom per-tab backgrounds (colors, gradients, wallpapers with opacity/blur), free-click image placement (auto WebP, GPS stripped), freehand drawing, and one-click multi-sheet PDF export.",
+        "SSE 3-way merge sync (even on formatted lines), offline-first PWA, E2EE locked groups, single-note share links, 6 auto-detected languages, and Telegram-bridged Support chat.",
+        "Zero-dependency Go backend embedding vanilla JS, self-hosted at home with Docker."
       ],
       "techStack": [
         "Go",
         "JavaScript",
         "SSE",
+        "PWA",
+        "E2EE",
         "Docker",
         "Linux"
       ],
@@ -161,7 +165,7 @@
     }
   ],
   "now": {
-    "updated": "2026-11-10",
+    "updated": "2026-12-26",
     "items": [
       {
         "label": "Công việc",

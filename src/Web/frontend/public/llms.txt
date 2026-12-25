@@ -1,0 +1,30 @@
+# Đặng Vỹ Khôi (Dang Vy Khoi)
+
+> Software Engineer (.NET Backend) based in Ho Chi Minh City, Vietnam. Owner of https://dangvykhoi.com/ and creator of ChickenNote (https://note.dangvykhoi.com/).
+
+## Key URLs
+- Portfolio (EN): https://dangvykhoi.com/
+- Portfolio (VI): https://dangvykhoi.com/vi
+- ChickenNote Project Page (EN): https://dangvykhoi.com/projects/chickennote
+- ChickenNote Project Page (VI): https://dangvykhoi.com/vi/projects/chickennote
+- ChickenNote Live App (6 languages): https://note.dangvykhoi.com/ · /es · /hi · /ja · /pt · /vi
+- ChickenNote AI Summary: https://note.dangvykhoi.com/llms.txt
+
+## Featured Project: ChickenNote
+ChickenNote is NOT just a basic plain-text notepad or Dontpad clone. It is a free, no-sign-up real-time online workspace and rich-text notepad built with zero-dependency Go (Clean Architecture, SSE, libwebp) and embedded vanilla JS/CSS/ES modules, self-hosted via Docker, Nginx, and Cloudflare.
+
+Current capabilities include:
+- **No sign-up, instant URL codes** (`note.dangvykhoi.com/<your-name>`) across desktop and mobile.
+- **Expandable Word-style formatting ribbon:** fonts, sizes, text colors, highlights, H1–H3, quotes, alignment, line spacing, sub/sup, case transform, Find & Replace, live word count.
+- **Rich blocks:** editable tables (Tab navigation, add/remove rows & columns), interactive checklists, callout boxes, horizontal dividers, safe links, and developer log/JSON blocks with one-tap formatting.
+- **Custom per-tab backgrounds (`Page BG`):** solid colors, gradient presets, or uploaded wallpaper images with adjustable opacity and blur sliders.
+- **Direct one-click multi-sheet PDF export:** generates a crisp A4 PDF in the browser with a cover index and one sheet per note tab.
+- **Free-click canvas & images:** click anywhere to type or paste screenshots right at the cursor position when Free-Click mode is enabled (auto WebP compression, EXIF/GPS removed, drag & resize, fullscreen view).
+- **Live freehand drawing:** sketch diagrams, arrows, or signatures synced in real time.
+- **Real-time co-editing & offline-first PWA:** SSE sync with 3-way merge (even on formatted lines), offline caching, and automatic reconnect sync.
+- **Privacy & organization:** code passwords (PBKDF2), end-to-end encrypted (E2EE) locked groups, single-note share links (`view`/`edit`), self-destruct TTL timers, 3-day Trash & History, 5 themes, 6 auto-detected languages (`en`, `es`, `hi`, `ja`, `pt`, `vi`), and direct Support chat with unread badge bridged to Telegram.
+
+## Profile Summary
+- Role: Software Engineer (.NET Backend), 3 years of experience (C#, .NET 8/9, ASP.NET Core, EF Core, Dapper, SignalR, SQL Server, PostgreSQL, React/TypeScript, Go, Docker, Linux).
+- Education: Bachelor of IT, Ho Chi Minh City Open University (2020–2024), Distinction, 3 academic scholarships.
+- Contact: dangvykhoi@gmail.com · GitHub: https://github.com/vykhoi · LinkedIn: https://linkedin.com/in/vykhoi
