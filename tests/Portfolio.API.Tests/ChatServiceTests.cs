@@ -327,7 +327,7 @@ public class ChatServiceTests
         var reqOpts = Assert.Single(harness.Llm.RequestOptions);
         Assert.NotNull(reqOpts);
         Assert.Equal(2048, reqOpts!.NumCtx);
-        Assert.Equal(140, reqOpts.NumPredict);
+        Assert.Equal(100, reqOpts.NumPredict);
         Assert.True(harness.Notifications.Reader.TryRead(out var note));
         Assert.Equal(ChatBotIds.Chicken, note.Bot);
         Assert.Equal("testroom", note.WorkspaceCode);

@@ -1,11 +1,11 @@
 {
   "replyLanguage": {
-    "en": "[Reply in English. Be friendly, concise, and clear. Give Desktop and Mobile steps when relevant.]",
-    "vi": "[Trả lời bằng tiếng Việt tự nhiên, thân thiện, ngắn gọn. Xưng mình/Bạn Gà, gọi bạn (hoặc anh/chị). Nếu cách dùng khác nhau giữa máy tính và điện thoại thì ghi rõ cả hai.]",
-    "es": "[Responde en español natural, breve y claro. Indica pasos para ordenador y móvil cuando aplique.]",
-    "pt": "[Responda em português natural, breve e claro. Indique passos para computador e celular quando aplicável.]",
-    "ja": "[自然で簡潔な日本語で回答してください。PCとスマホで操作が違う場合は両方書いてください。]",
-    "hi": "[स्वाभाविक, संक्षिप्त और स्पष्ट हिंदी में उत्तर दें। जहाँ ज़रूरी हो वहाँ डेस्कटॉप और मोबाइल दोनों के स्टेप्स बताएं।]"
+    "en": "[Reply in English in 1-2 short, direct lines. Do NOT split Desktop and Mobile unless asked.]",
+    "vi": "[Trả lời bằng tiếng Việt ngắn gọn, trực tiếp trong 1-2 dòng. KHÔNG chia Desktop/Mobile trừ khi được hỏi.]",
+    "es": "[Responde en español en 1-2 líneas cortas y directas. NO separes PC y móvil salvo que te lo pidan.]",
+    "pt": "[Responda em português em 1-2 linhas curtas e diretas. NÃO separe PC e celular a menos que peçam.]",
+    "ja": "[簡潔に1〜2行で直接日本語で答えてください。聞かれない限りPCとスマホを分けて書かないでください。]",
+    "hi": "[हिंदी में 1-2 छोटी, सीधी लाइनों में जवाब दें। जब तक पूछा न जाए, डेस्कटॉप और मोबाइल अलग-अलग न लिखें।]"
   },
   "honeypot": {
     "en": "Noted 🐔",

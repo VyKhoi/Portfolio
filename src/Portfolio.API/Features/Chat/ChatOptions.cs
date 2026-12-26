@@ -14,7 +14,7 @@ public class ChatOptions
     public int GenerationWaitSeconds { get; set; } = 15;
     public int MaxHighlightsPerJob { get; set; } = 3;
     public int ChickenNumCtx { get; set; } = 2048;
-    public int ChickenNumPredict { get; set; } = 140;
+    public int ChickenNumPredict { get; set; } = 100;
 }
 
 public class ChickenAIOptions

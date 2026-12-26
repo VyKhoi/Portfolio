@@ -8,6 +8,24 @@ import { Badge, Bilingual, Button, Empty, ErrorBox, IconButton, LangHeading, Pag
 
 type Tab = 'chats' | 'stats' | 'facts' | 'try'
 
+// Safe inline markdown renderer for Admin transcript & Try tab (**bold** and `code`).
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          return <strong key={i}>{part.slice(2, -2)}</strong>
+        }
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return <code key={i} className="rounded bg-surface px-1 py-0.5 font-mono text-[0.85em]">{part.slice(1, -1)}</code>
+        }
+        return <span key={i}>{part}</span>
+      })}
+    </>
+  )
+}
+
 // ─── Extra Live Facts (chicken_*) ───────────────────────
 
 type FactDraft = Omit<Fact, 'id'>
@@ -184,7 +202,9 @@ function Transcript({ session, onBack }: { session: ChatSession; onBack: () => v
         {data?.map((m) => (
           <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-[85%] px-3.5 py-2.5 ${m.role === 'user' ? 'bg-primary text-black' : 'border border-border bg-obsidian text-text-main'}`}>
-              <p className="whitespace-pre-wrap break-words font-body text-sm leading-relaxed">{m.content}</p>
+              <p className="whitespace-pre-wrap break-words font-body text-sm leading-relaxed">
+                {m.role === 'assistant' ? <RichText text={m.content} /> : m.content}
+              </p>
               <p className={`mt-1 font-mono text-[10px] ${m.role === 'user' ? 'text-black/60' : 'text-text-muted'}`}>
                 {formatTime(m.createdAt)}
                 {m.role === 'assistant' && m.totalMs != null && ` · chữ đầu ${seconds(m.firstTokenMs)}, xong ${seconds(m.totalMs)}`}
@@ -415,7 +435,9 @@ function ChickenTry() {
                 m.role === 'user' ? 'bg-primary text-black' : m.role === 'notice' ? 'border border-amber-500/50 text-amber-300' : 'border border-border bg-obsidian text-text-main'
               }`}
             >
-              <p className="whitespace-pre-wrap break-words">{m.text || (busy && i === messages.length - 1 ? '…' : '')}</p>
+              <p className="whitespace-pre-wrap break-words">
+                {m.role === 'assistant' && m.text ? <RichText text={m.text} /> : m.text || (busy && i === messages.length - 1 ? '…' : '')}
+              </p>
               {m.ms != null && <p className="mt-1 font-mono text-[10px] text-text-muted">{seconds(m.ms)}</p>}
             </div>
           </div>
