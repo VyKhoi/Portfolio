@@ -4,7 +4,7 @@ using Portfolio.API.Services;
 namespace Portfolio.API.Features.Chat;
 
 /// <summary>Only says that a turn happened. The visitor's words stay in the database: Telegram's servers are abroad.</summary>
-public record ChatNotification(string SessionId, string Source);
+public record ChatNotification(string SessionId, string Source, string Bot = ChatBotIds.Sigma, string? WorkspaceCode = null);
 
 public class ChatNotificationChannel
 {
@@ -35,8 +35,17 @@ public class ChatNotificationWorker : BackgroundService
             using var scope = _services.CreateScope();
             var telegram = scope.ServiceProvider.GetRequiredService<TelegramNotifier>();
             var session = turn.SessionId.Length > 8 ? turn.SessionId[..8] : turn.SessionId;
-            await telegram.SendMessageAsync(
-                $"😼 <b>Sigma Cat</b> ({TelegramNotifier.Escape(turn.Source)}): phiên <code>{TelegramNotifier.Escape(session)}</code> có tin mới, đọc trong /dashboard/ai-logs");
+            if (turn.Bot == ChatBotIds.Chicken)
+            {
+                var codeTag = string.IsNullOrWhiteSpace(turn.WorkspaceCode) ? "" : $" [<code>#{TelegramNotifier.Escape(turn.WorkspaceCode)}</code>]";
+                await telegram.SendMessageAsync(
+                    $"🐣 <b>Chicken Friend</b>{codeTag}: phiên <code>{TelegramNotifier.Escape(session)}</code> có câu hỏi mới, đọc trong /dashboard/chicken-friend");
+            }
+            else
+            {
+                await telegram.SendMessageAsync(
+                    $"😼 <b>Sigma Cat</b> ({TelegramNotifier.Escape(turn.Source)}): phiên <code>{TelegramNotifier.Escape(session)}</code> có tin mới, đọc trong /dashboard/ai-logs");
+            }
         }
     }
 }

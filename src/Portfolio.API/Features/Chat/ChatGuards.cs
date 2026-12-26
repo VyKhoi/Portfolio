@@ -81,8 +81,20 @@ public static class ChatLanguage
 {
     public const string English = "en";
     public const string Vietnamese = "vi";
+    private static readonly HashSet<string> ChickenSupported = new(StringComparer.OrdinalIgnoreCase)
+        { "en", "vi", "es", "pt", "ja", "hi" };
 
     public static string Normalize(string? language) => language == Vietnamese ? Vietnamese : English;
+
+    public static string NormalizeForBot(string bot, string? language)
+    {
+        var norm = language?.Trim().ToLowerInvariant() ?? string.Empty;
+        if (ChatBotIds.Normalize(bot) == ChatBotIds.Chicken)
+        {
+            return ChickenSupported.Contains(norm) ? norm : English;
+        }
+        return Normalize(norm);
+    }
 
     /// <summary>
     /// Language the reply must use. Vietnamese marks settle it; a plain-letter message follows the page,
@@ -93,5 +105,26 @@ public static class ChatLanguage
         var hasVietnameseMarks = message.Contains('đ', StringComparison.OrdinalIgnoreCase)
             || message.Normalize(NormalizationForm.FormD).Any(c => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark);
         return hasVietnameseMarks ? Vietnamese : pageLanguage;
+    }
+
+    /// <summary>
+    /// For Chicken Friend (6 languages): detects Japanese/Hindi/Vietnamese scripts first, otherwise follows
+    /// the visitor's active ChickenNote UI language (so Spanish/Portuguese accented words aren't misread as Vietnamese).
+    /// </summary>
+    public static string ForReplyForBot(string bot, string message, string pageLanguage)
+    {
+        if (ChatBotIds.Normalize(bot) != ChatBotIds.Chicken)
+        {
+            return ForReply(message, Normalize(pageLanguage));
+        }
+        var fallback = NormalizeForBot(bot, pageLanguage);
+        // Japanese Hiragana / Katakana / CJK Unified Ideographs
+        if (message.Any(c => c is >= '\u3040' and <= '\u30ff' or >= '\u4e00' and <= '\u9fff')) return "ja";
+        // Hindi Devanagari
+        if (message.Any(c => c is >= '\u0900' and <= '\u097f')) return "hi";
+        // Distinct Vietnamese characters (excluding accents shared with ES/PT like á é í ó ú ñ ç ã õ)
+        if (message.Any(c => "đĐăĂâÂêÊôÔơƠưƯảẢạẠấẤầẦẩẨẫẪậẬắẮằẰẳẲẵẴặẶẻẺẽẼẹẸếẾềỀểỂễỄệỆỉỈĩĨịỊỏỎọỌốỐồỒổỔỗỖộỘớỚờỜởỞỡỠợỢủỦũŨụỤứỨừỪửỬữỮựỰỷỶỹỸỵỴ".Contains(c)))
+            return Vietnamese;
+        return fallback;
     }
 }

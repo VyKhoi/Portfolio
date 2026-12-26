@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <Content Include="../Portfolio.AI/persona.md;../Portfolio.AI/replies.json" Link="ai/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../Portfolio.AI/bots/chicken/persona.md;../Portfolio.AI/bots/chicken/knowledge.md;../Portfolio.AI/bots/chicken/replies.json" Link="ai/bots/chicken/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- First fill of the Projects and Now tables: the same files the site falls back to in development -->

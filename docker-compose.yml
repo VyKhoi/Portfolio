@@ -83,6 +83,7 @@ services:
       - Ollama__Model=qwen3:4b-instruct
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - CHICKEN_AI_KEY=${CHICKEN_AI_KEY:-}
       - MAIL_APP_PASSWORD=${MAIL_APP_PASSWORD}
       - BUILD_COMMIT=${BUILD_COMMIT:-}
       - BUILD_TIME=${BUILD_TIME:-}

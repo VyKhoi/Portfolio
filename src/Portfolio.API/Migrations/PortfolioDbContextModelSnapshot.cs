@@ -106,6 +106,13 @@ namespace Portfolio.API.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Bot")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("sigma");
+
                     b.Property<bool>("IsTest")
                         .HasColumnType("boolean");
 
@@ -119,10 +126,18 @@ namespace Portfolio.API.Migrations
                     b.Property<DateTime>("StartedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("WorkspaceCode")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("Bot");
 
                     b.HasIndex("SessionId")
                         .IsUnique();
+
+                    b.HasIndex("WorkspaceCode");
 
                     b.ToTable("ChatSessions");
                 });

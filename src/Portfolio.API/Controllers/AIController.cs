@@ -22,7 +22,7 @@ public class AIController : ControllerBase
         _chat = chat;
     }
 
-    public record ChatRequest(string? SessionId, string? Message, string? Lang, string? WebsiteTrap);
+    public record ChatRequest(string? SessionId, string? Message, string? Lang, string? WebsiteTrap, string? Bot = null, string? WorkspaceCode = null);
 
     public record FactRequest(string Key, string Label, string ValueVi, string ValueEn, int Order, bool Enabled);
 
@@ -36,7 +36,9 @@ public class AIController : ControllerBase
         var clientIp = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
         // The admin console's "Hỏi thử" sends its token and this header; anyone else is a normal visitor
         var isTest = User.Identity?.IsAuthenticated == true && Request.Headers["X-Admin-Test"] == "1";
-        var turn = new ChatTurn(request.SessionId, request.Message, request.Lang, request.WebsiteTrap, clientIp, isTest);
+        var bot = isTest ? ChatBotIds.Normalize(request.Bot) : ChatBotIds.Sigma;
+        var workspaceCode = isTest && bot == ChatBotIds.Chicken ? request.WorkspaceCode : null;
+        var turn = new ChatTurn(request.SessionId, request.Message, request.Lang, request.WebsiteTrap, clientIp, isTest, bot, workspaceCode);
         await _chat.HandleAsync(turn, new SseChatOutput(Response), cancellationToken);
 
         if (!cancellationToken.IsCancellationRequested)
@@ -50,6 +52,10 @@ public class AIController : ControllerBase
     {
         if (!ChatSessionId.IsValid(sessionId)) return Ok(Array.Empty<object>());
 
+        var owned = await _db.ChatSessions.AsNoTracking()
+            .AnyAsync(s => s.SessionId == sessionId && s.Bot == ChatBotIds.Sigma);
+        if (!owned) return Ok(Array.Empty<object>());
+
         var messages = await _db.ChatMessages.AsNoTracking()
             .Where(m => m.SessionId == sessionId)
             .OrderBy(m => m.Id)
@@ -60,8 +66,35 @@ public class AIController : ControllerBase
 
     [HttpGet("sessions")]
     [Authorize]
-    public async Task<IActionResult> GetSessions()
-        => Ok(await _db.ChatSessions.AsNoTracking().OrderByDescending(s => s.LastMessageAt).ToListAsync());
+    public async Task<IActionResult> GetSessions([FromQuery] string? bot = null, [FromQuery] string? code = null)
+    {
+        var query = _db.ChatSessions.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(bot))
+        {
+            var botId = ChatBotIds.Normalize(bot);
+            query = query.Where(s => s.Bot == botId);
+        }
+        if (!string.IsNullOrWhiteSpace(code))
+        {
+            var needle = code.Trim().ToLowerInvariant();
+            query = query.Where(s => s.WorkspaceCode != null && s.WorkspaceCode.Contains(needle));
+        }
+        var sessions = await query
+            .OrderByDescending(s => s.LastMessageAt)
+            .Select(s => new
+            {
+                s.Id,
+                s.SessionId,
+                s.Bot,
+                s.WorkspaceCode,
+                s.StartedAt,
+                s.LastMessageAt,
+                s.IsTest,
+                messageCount = _db.ChatMessages.Count(m => m.SessionId == s.SessionId),
+            })
+            .ToListAsync();
+        return Ok(sessions);
+    }
 
     [HttpGet("sessions/{id}/messages")]
     [Authorize]
@@ -85,12 +118,13 @@ public class AIController : ControllerBase
 
     [HttpGet("stats")]
     [Authorize]
-    public async Task<IActionResult> GetStats()
+    public async Task<IActionResult> GetStats([FromQuery] string? bot = null)
     {
         var since = DateTime.UtcNow.AddDays(-7);
+        var botId = string.IsNullOrWhiteSpace(bot) ? ChatBotIds.Sigma : ChatBotIds.Normalize(bot);
         var stats = await _db.ChatMessages.AsNoTracking()
             .Where(m => m.Role == "assistant" && m.Source != null && m.CreatedAt >= since)
-            .Where(m => _db.ChatSessions.Any(c => c.SessionId == m.SessionId && !c.IsTest))
+            .Where(m => _db.ChatSessions.Any(c => c.SessionId == m.SessionId && !c.IsTest && c.Bot == botId))
             .GroupBy(m => m.Source)
             .Select(g => new
             {
@@ -105,8 +139,18 @@ public class AIController : ControllerBase
 
     [HttpGet("facts")]
     [Authorize]
-    public async Task<IActionResult> GetFacts()
-        => Ok(await _db.AssistantFacts.AsNoTracking().OrderBy(f => f.Order).ToListAsync());
+    public async Task<IActionResult> GetFacts([FromQuery] string? bot = null)
+    {
+        var query = _db.AssistantFacts.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(bot))
+        {
+            if (ChatBotIds.Normalize(bot) == ChatBotIds.Chicken)
+                query = query.Where(f => f.Key.StartsWith(ChatBotIds.ChickenFactPrefix));
+            else
+                query = query.Where(f => !f.Key.StartsWith(ChatBotIds.ChickenFactPrefix));
+        }
+        return Ok(await query.OrderBy(f => f.Order).ToListAsync());
+    }
 
     [HttpPost("facts")]
     [Authorize]

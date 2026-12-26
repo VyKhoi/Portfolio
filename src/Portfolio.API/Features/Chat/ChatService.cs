@@ -8,7 +8,15 @@ using Portfolio.API.Entities;
 namespace Portfolio.API.Features.Chat;
 
 /// <param name="IsTest">Asked from the admin console ("Hỏi thử"): no quota, no Telegram, left out of the stats.</param>
-public record ChatTurn(string? SessionId, string? Message, string? Language, string? WebsiteTrap, string ClientIp, bool IsTest = false);
+public record ChatTurn(
+    string? SessionId,
+    string? Message,
+    string? Language,
+    string? WebsiteTrap,
+    string ClientIp,
+    bool IsTest = false,
+    string Bot = ChatBotIds.Sigma,
+    string? WorkspaceCode = null);
 
 /// <summary>Where a reply goes. Tokens are the answer; notices are system messages that are never stored.</summary>
 public interface IChatOutput
@@ -55,45 +63,59 @@ public class ChatService
 
     public async Task HandleAsync(ChatTurn turn, IChatOutput output, CancellationToken cancellationToken)
     {
-        var language = ChatLanguage.Normalize(turn.Language);
+        var bot = ChatBotIds.Normalize(turn.Bot);
+        var language = ChatLanguage.NormalizeForBot(bot, turn.Language);
         var message = turn.Message?.Trim() ?? string.Empty;
+        var maxLen = bot == ChatBotIds.Chicken ? _options.ChickenMaxMessageLength : _options.MaxMessageLength;
 
         // Bots fill the hidden field: answer politely and spend nothing on them
         var refusal = !string.IsNullOrEmpty(turn.WebsiteTrap) ? "honeypot"
             : message.Length == 0 ? "empty"
-            : message.Length > _options.MaxMessageLength ? "tooLong"
+            : message.Length > maxLen ? "tooLong"
             : !turn.IsTest && !_quota.TryConsume(turn.ClientIp) ? "quota"
             : null;
         if (refusal != null)
         {
-            await output.NoticeAsync(_assets.Reply(refusal, language), cancellationToken);
+            await output.NoticeAsync(_assets.Reply(bot, refusal, language), cancellationToken);
             return;
         }
 
         var sessionId = ChatSessionId.Normalize(turn.SessionId);
-        var userMessage = await SaveUserMessageAsync(sessionId, message, turn.IsTest);
+        var workspaceCode = NormalizeWorkspaceCode(turn.WorkspaceCode);
+        var (effectiveSessionId, userMessage) = await SaveUserMessageAsync(sessionId, bot, workspaceCode, message, turn.IsTest);
         var clock = Stopwatch.StartNew();
 
-        var result = await StreamModelAsync(sessionId, userMessage, language, output, clock, cancellationToken);
+        var result = await StreamModelAsync(effectiveSessionId, bot, userMessage, language, output, clock, cancellationToken);
 
         if (result.Text.Length == 0) return;
 
-        await SaveReplyAsync(sessionId, result, clock.ElapsedMilliseconds);
-        if (!turn.IsTest) _notifications.Publish(new ChatNotification(sessionId, result.Source));
-        _logger.LogInformation("Chat reply source={Source} firstTokenMs={FirstTokenMs} totalMs={TotalMs}",
-            result.Source, result.FirstTokenMs, clock.ElapsedMilliseconds);
+        await SaveReplyAsync(effectiveSessionId, result, clock.ElapsedMilliseconds);
+        if (!turn.IsTest) _notifications.Publish(new ChatNotification(effectiveSessionId, result.Source, bot, workspaceCode));
+        _logger.LogInformation("Chat reply bot={Bot} source={Source} firstTokenMs={FirstTokenMs} totalMs={TotalMs}",
+            bot, result.Source, result.FirstTokenMs, clock.ElapsedMilliseconds);
+    }
+
+    private static string? NormalizeWorkspaceCode(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var clean = raw.Trim().ToLowerInvariant();
+        if (clean.Length > 64) clean = clean[..64];
+        return clean;
     }
 
     private sealed record ReplyResult(string Text, string Source, int? FirstTokenMs);
 
     private async Task<ReplyResult> StreamModelAsync(
-        string sessionId, ChatMessage userMessage, string language, IChatOutput output, Stopwatch clock, CancellationToken cancellationToken)
+        string sessionId, string bot, ChatMessage userMessage, string language, IChatOutput output, Stopwatch clock, CancellationToken cancellationToken)
     {
-        var messages = await BuildMessagesAsync(sessionId, userMessage, language, cancellationToken);
+        var messages = await BuildMessagesAsync(sessionId, bot, userMessage, language, cancellationToken);
+        var reqOptions = bot == ChatBotIds.Chicken
+            ? new LlmRequestOptions(_options.ChickenNumCtx, _options.ChickenNumPredict)
+            : null;
 
         if (!await _gate.TryEnterAsync(cancellationToken))
         {
-            await output.NoticeAsync(_assets.Reply("busy", language), cancellationToken);
+            await output.NoticeAsync(_assets.Reply(bot, "busy", language), cancellationToken);
             return new ReplyResult(string.Empty, SourceModel, null);
         }
 
@@ -101,7 +123,7 @@ public class ChatService
         int? firstTokenMs = null;
         try
         {
-            await foreach (var token in _llm.StreamAsync(messages, cancellationToken))
+            await foreach (var token in _llm.StreamAsync(messages, reqOptions, cancellationToken))
             {
                 firstTokenMs ??= (int)clock.ElapsedMilliseconds;
                 reply.Append(token);
@@ -110,8 +132,8 @@ public class ChatService
         }
         catch (LlmUnavailableException ex)
         {
-            _logger.LogError(ex, "Sigma Cat could not get a reply from the model.");
-            await output.NoticeAsync(_assets.Reply("unavailable", language), cancellationToken);
+            _logger.LogError(ex, "{Bot} could not get a reply from the model.", bot);
+            await output.NoticeAsync(_assets.Reply(bot, "unavailable", language), cancellationToken);
             return new ReplyResult(string.Empty, SourceModel, null);
         }
         catch (Exception ex) when (ex is OperationCanceledException or IOException)
@@ -127,7 +149,7 @@ public class ChatService
         return new ReplyResult(reply.ToString().Trim(), SourceModel, firstTokenMs);
     }
 
-    private async Task<List<LlmMessage>> BuildMessagesAsync(string sessionId, ChatMessage userMessage, string pageLanguage, CancellationToken cancellationToken)
+    private async Task<List<LlmMessage>> BuildMessagesAsync(string sessionId, string bot, ChatMessage userMessage, string pageLanguage, CancellationToken cancellationToken)
     {
         var history = await _db.ChatMessages.AsNoTracking()
             .Where(m => m.SessionId == sessionId && m.Id != userMessage.Id)
@@ -137,31 +159,49 @@ public class ChatService
             .Select(m => new LlmMessage(m.Role, m.Content))
             .ToListAsync(cancellationToken);
 
-        var messages = new List<LlmMessage> { new("system", await _prompt.BuildAsync(cancellationToken)) };
+        var messages = new List<LlmMessage> { new("system", await _prompt.BuildAsync(bot, cancellationToken)) };
         messages.AddRange(history);
         // Goes after the message so the long system prompt stays identical and cached
-        var replyLanguage = _assets.Reply("replyLanguage", ChatLanguage.ForReply(userMessage.Content, pageLanguage));
+        var replyLanguage = _assets.Reply(bot, "replyLanguage", ChatLanguage.ForReplyForBot(bot, userMessage.Content, pageLanguage));
         messages.Add(new LlmMessage("user", $"{userMessage.Content}\n\n{replyLanguage}"));
         return messages;
     }
 
-    private async Task<ChatMessage> SaveUserMessageAsync(string sessionId, string text, bool isTest)
+    private async Task<(string SessionId, ChatMessage Message)> SaveUserMessageAsync(string sessionId, string bot, string? workspaceCode, string text, bool isTest)
     {
         var now = DateTime.UtcNow;
         var session = await _db.ChatSessions.FirstOrDefaultAsync(s => s.SessionId == sessionId);
+        // Never mix messages between Sigma Cat and Chicken Friend if a session id collides
+        if (session != null && session.Bot != bot)
+        {
+            sessionId = Guid.NewGuid().ToString();
+            session = null;
+        }
         if (session == null)
         {
-            _db.ChatSessions.Add(new ChatSession { SessionId = sessionId, StartedAt = now, LastMessageAt = now, IsTest = isTest });
+            _db.ChatSessions.Add(new ChatSession
+            {
+                SessionId = sessionId,
+                Bot = bot,
+                WorkspaceCode = workspaceCode,
+                StartedAt = now,
+                LastMessageAt = now,
+                IsTest = isTest,
+            });
         }
         else
         {
             session.LastMessageAt = now;
+            if (!string.IsNullOrEmpty(workspaceCode) && string.IsNullOrEmpty(session.WorkspaceCode))
+            {
+                session.WorkspaceCode = workspaceCode;
+            }
         }
 
         var message = new ChatMessage { SessionId = sessionId, Role = "user", Content = text, CreatedAt = now };
         _db.ChatMessages.Add(message);
         await _db.SaveChangesAsync();
-        return message;
+        return (sessionId, message);
     }
 
     private async Task SaveReplyAsync(string sessionId, ReplyResult result, long totalMs)

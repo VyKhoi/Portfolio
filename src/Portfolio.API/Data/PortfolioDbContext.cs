@@ -66,6 +66,10 @@ public class PortfolioDbContext : DbContext
         {
             entity.HasKey(s => s.Id);
             entity.HasIndex(s => s.SessionId).IsUnique();
+            entity.Property(s => s.Bot).HasMaxLength(20).HasDefaultValue("sigma");
+            entity.Property(s => s.WorkspaceCode).HasMaxLength(64);
+            entity.HasIndex(s => s.Bot);
+            entity.HasIndex(s => s.WorkspaceCode);
         });
 
         modelBuilder.Entity<ChatMessage>(entity =>

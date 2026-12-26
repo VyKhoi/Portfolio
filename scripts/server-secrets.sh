@@ -25,6 +25,7 @@ case "${1:-}" in
     chmod 700 "$SECRETS_DIR"
     generate postgres_password 24
     generate jwt_secret 48
+    generate chicken_ai_key 32
     ;;
   sync-db)
     # The official image trusts local socket connections inside the container, so this works whatever

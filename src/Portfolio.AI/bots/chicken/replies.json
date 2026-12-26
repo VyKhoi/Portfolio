@@ -1,0 +1,58 @@
+{
+  "replyLanguage": {
+    "en": "[Reply in English. Be friendly, concise, and clear. Give Desktop and Mobile steps when relevant.]",
+    "vi": "[Trả lời bằng tiếng Việt tự nhiên, thân thiện, ngắn gọn. Xưng mình/Bạn Gà, gọi bạn (hoặc anh/chị). Nếu cách dùng khác nhau giữa máy tính và điện thoại thì ghi rõ cả hai.]",
+    "es": "[Responde en español natural, breve y claro. Indica pasos para ordenador y móvil cuando aplique.]",
+    "pt": "[Responda em português natural, breve e claro. Indique passos para computador e celular quando aplicável.]",
+    "ja": "[自然で簡潔な日本語で回答してください。PCとスマホで操作が違う場合は両方書いてください。]",
+    "hi": "[स्वाभाविक, संक्षिप्त और स्पष्ट हिंदी में उत्तर दें। जहाँ ज़रूरी हो वहाँ डेस्कटॉप और मोबाइल दोनों के स्टेप्स बताएं।]"
+  },
+  "honeypot": {
+    "en": "Noted 🐔",
+    "vi": "Mình ghi nhận rồi 🐔",
+    "es": "Anotado 🐔",
+    "pt": "Anotado 🐔",
+    "ja": "承知しました 🐔",
+    "hi": "नोट कर लिया 🐔"
+  },
+  "empty": {
+    "en": "Type a question about ChickenNote and I'll guide you step by step 🐔",
+    "vi": "Bạn gõ câu hỏi về cách dùng ChickenNote nhé, mình chỉ từng bước cho 🐔",
+    "es": "Escribe una pregunta sobre ChickenNote y te guío paso a paso 🐔",
+    "pt": "Digite uma dúvida sobre o ChickenNote e eu te guio passo a passo 🐔",
+    "ja": "ChickenNoteの使い方について質問を入力してください 🐔",
+    "hi": "ChickenNote के बारे में कोई सवाल लिखें, मैं कदम-दर-कदम बताऊंगा 🐔"
+  },
+  "tooLong": {
+    "en": "That question is a bit long — try shortening it to a sentence or two 🐔",
+    "vi": "Câu hỏi hơi dài rồi, bạn rút gọn còn 1–2 câu giúp mình nhé 🐔",
+    "es": "La pregunta es muy larga; intenta resumirla en una o dos frases 🐔",
+    "pt": "A pergunta ficou longa demais; tente resumir em uma ou duas frases 🐔",
+    "ja": "質問が少し長いです。1〜2文に短くしてみてください 🐔",
+    "hi": "सवाल थोड़ा लंबा है, कृपया इसे 1–2 वाक्यों में लिखें 🐔"
+  },
+  "quota": {
+    "en": "You've asked a lot of questions quickly — wait a few minutes or message the creator via Support 🐔",
+    "vi": "Bạn hỏi liên tục hơi nhanh — đợi vài phút rồi hỏi tiếp, hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé 🐔",
+    "es": "Has hecho varias preguntas muy rápido — espera unos minutos o escribe por Soporte 🐔",
+    "pt": "Você fez muitas perguntas seguidas — aguarde alguns minutos ou use o botão Suporte 🐔",
+    "ja": "短時間に質問が続きました。少し待つか、サポートから作成者に連絡してください 🐔",
+    "hi": "आपने जल्दी-जल्दी कई सवाल पूछे हैं — कुछ मिनट रुकें या सपोर्ट से लेखक को मैसेज करें 🐔"
+  },
+  "busy": {
+    "en": "Chicken Friend is busy helping others right now — please try again in a few seconds 🐔",
+    "vi": "Bạn Gà đang bận hỗ trợ người khác một chút — bạn thử lại sau vài giây nhé 🐔",
+    "es": "Chicken Friend está ocupado ahora — inténtalo de nuevo en unos segundos 🐔",
+    "pt": "O Chicken Friend está ocupado agora — tente novamente em alguns segundos 🐔",
+    "ja": "今少し混み合っています。数秒後にもう一度お試しください 🐔",
+    "hi": "Chicken Friend अभी व्यस्त है — कृपया कुछ सेकंड बाद फिर कोशिश करें 🐔"
+  },
+  "unavailable": {
+    "en": "Chicken Friend is taking a quick nap. Try again soon, or tap Support to chat with the creator 🐔",
+    "vi": "Bạn Gà đang tạm nghỉ một lát. Bạn thử lại sau hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé 🐔",
+    "es": "Chicken Friend está descansando un momento. Inténtalo pronto o usa Soporte 🐔",
+    "pt": "O Chicken Friend está descansando um instante. Tente já ou use o botão Suporte 🐔",
+    "ja": "Chicken Friend は一時的にお休み中です。少し後で試すか、サポートをご利用ください 🐔",
+    "hi": "Chicken Friend अभी आराम कर रहा है। थोड़ी देर बाद कोशिश करें या सपोर्ट बटन दबाएं 🐔"
+  }
+}

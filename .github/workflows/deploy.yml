@@ -35,6 +35,7 @@ jobs:
           bash scripts/server-secrets.sh ensure
           echo "::add-mask::$(cat "$HOME/.config/portfolio/postgres_password")"
           echo "::add-mask::$(cat "$HOME/.config/portfolio/jwt_secret")"
+          echo "::add-mask::$(cat "$HOME/.config/portfolio/chicken_ai_key")"
 
       - name: Create .env file
         run: |
@@ -43,6 +44,7 @@ jobs:
             {
               echo "POSTGRES_PASSWORD=$(cat "$HOME/.config/portfolio/postgres_password")"
               echo "JWT_SECRET_KEY=$(cat "$HOME/.config/portfolio/jwt_secret")"
+              echo "CHICKEN_AI_KEY=$(cat "$HOME/.config/portfolio/chicken_ai_key")"
               echo "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}"
               echo "MAIL_APP_PASSWORD=${{ secrets.MAIL_APP_PASSWORD }}"
               echo "TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}"

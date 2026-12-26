@@ -57,7 +57,7 @@ function Facts() {
   const confirm = useConfirm()
   const [editing, setEditing] = useState<Fact | 'new' | null>(null)
   const [pending, setPending] = useState<Fact[] | null>(null)
-  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['facts'], queryFn: () => api<Fact[]>('ai/facts') })
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['facts', 'sigma'], queryFn: () => api<Fact[]>('ai/facts?bot=sigma') })
 
   const update = useMutation({
     mutationFn: (f: Fact) => send(`ai/facts/${f.id}`, 'PUT', { key: f.key, label: f.label, valueVi: f.valueVi, valueEn: f.valueEn, order: f.order, enabled: f.enabled }),
@@ -196,7 +196,7 @@ function Transcript({ sessionId, onBack }: { sessionId: string; onBack: () => vo
 function Chats() {
   const [params, setParams] = useSearchParams()
   const [showTests, setShowTests] = useState(false)
-  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['chat-sessions'], queryFn: () => api<ChatSession[]>('ai/sessions') })
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['chat-sessions', 'sigma'], queryFn: () => api<ChatSession[]>('ai/sessions?bot=sigma') })
   const selected = params.get('session')
   const open = (id: string | null) => setParams(id ? { tab: 'chats', session: id } : { tab: 'chats' })
 

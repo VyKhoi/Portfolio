@@ -26,14 +26,26 @@ public class ChatPromptBuilder
         _options = options.Value;
     }
 
-    public async Task<string> BuildAsync(CancellationToken cancellationToken)
+    public Task<string> BuildAsync(CancellationToken cancellationToken)
+        => BuildAsync(ChatBotIds.Sigma, cancellationToken);
+
+    public async Task<string> BuildAsync(string bot, CancellationToken cancellationToken)
     {
+        var botId = ChatBotIds.Normalize(bot);
+        if (botId == ChatBotIds.Chicken)
+        {
+            return await BuildChickenPromptAsync(cancellationToken);
+        }
+
         var profile = await _db.Profiles.AsNoTracking().FirstOrDefaultAsync(cancellationToken);
-        var facts = await _db.AssistantFacts.AsNoTracking().Where(f => f.Enabled).OrderBy(f => f.Order).ToListAsync(cancellationToken);
+        var facts = await _db.AssistantFacts.AsNoTracking()
+            .Where(f => f.Enabled && !f.Key.StartsWith(ChatBotIds.ChickenFactPrefix))
+            .OrderBy(f => f.Order)
+            .ToListAsync(cancellationToken);
         var jobs = await _db.Experiences.AsNoTracking().OrderBy(e => e.Order).ToListAsync(cancellationToken);
         var skills = await _db.Skills.AsNoTracking().OrderBy(s => s.Order).Select(s => s.Name).ToListAsync(cancellationToken);
 
-        var prompt = new StringBuilder(_assets.Persona).Append("\n\n").Append(FactsHeading).Append('\n');
+        var prompt = new StringBuilder(_assets.PersonaFor(ChatBotIds.Sigma)).Append("\n\n").Append(FactsHeading).Append('\n');
 
         foreach (var fact in facts)
         {
@@ -72,6 +84,30 @@ public class ChatPromptBuilder
             prompt.Append('\n');
         }
 
+        return prompt.ToString().TrimEnd();
+    }
+
+    private async Task<string> BuildChickenPromptAsync(CancellationToken cancellationToken)
+    {
+        var extraFacts = await _db.AssistantFacts.AsNoTracking()
+            .Where(f => f.Enabled && f.Key.StartsWith(ChatBotIds.ChickenFactPrefix))
+            .OrderBy(f => f.Order)
+            .ToListAsync(cancellationToken);
+
+        var prompt = new StringBuilder(_assets.PersonaFor(ChatBotIds.Chicken));
+        var knowledge = _assets.KnowledgeFor(ChatBotIds.Chicken);
+        if (knowledge.Length > 0)
+        {
+            prompt.Append("\n\n").Append(knowledge);
+        }
+        if (extraFacts.Count > 0)
+        {
+            prompt.Append("\n\n## Extra Live Facts\n");
+            foreach (var fact in extraFacts)
+            {
+                prompt.Append("- ").Append(fact.Label).Append(": ").Append(First(fact.ValueEn, fact.ValueVi)).Append('\n');
+            }
+        }
         return prompt.ToString().TrimEnd();
     }
 

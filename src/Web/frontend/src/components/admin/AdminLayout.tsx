@@ -28,6 +28,7 @@ import { Skills } from './pages/Skills'
 import { Projects, ProjectEditor } from './pages/Projects'
 import { Now } from './pages/Now'
 import { SigmaCat } from './pages/SigmaCat'
+import { ChickenFriend } from './pages/ChickenFriend'
 import { Account } from './pages/Account'
 
 const queryClient = new QueryClient({
@@ -55,7 +56,10 @@ const NAV: { group?: string; items: { to: string; label: string; icon: typeof Bo
   },
   {
     group: 'Trợ lý',
-    items: [{ to: '/dashboard/sigma-cat', label: 'Sigma Cat', icon: Bot }],
+    items: [
+      { to: '/dashboard/sigma-cat', label: 'Sigma Cat', icon: Bot },
+      { to: '/dashboard/chicken-friend', label: 'Chicken Friend', icon: Sparkles },
+    ],
   },
   {
     items: [{ to: '/dashboard/account', label: 'Tài khoản', icon: CircleUser }],
@@ -205,6 +209,7 @@ function Shell() {
             <Route path="projects/:slug" element={<ProjectEditor />} />
             <Route path="now" element={<Now />} />
             <Route path="sigma-cat" element={<SigmaCat />} />
+            <Route path="chicken-friend" element={<ChickenFriend />} />
             <Route path="account" element={<Account />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

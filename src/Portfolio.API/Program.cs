@@ -103,8 +103,9 @@ builder.Services.AddHttpClient<TelegramNotifier>();
 builder.Services.AddHttpClient(); // AdminController checks Ollama with a plain client
 builder.Services.AddSingleton<JwtService>();
 
-// 6b. Sigma Cat
+// 6b. Sigma Cat & Chicken Friend (shared Ollama + GenerationGate core)
 builder.Services.Configure<ChatOptions>(builder.Configuration.GetSection(ChatOptions.Section));
+builder.Services.Configure<ChickenAIOptions>(builder.Configuration.GetSection(ChickenAIOptions.Section));
 builder.Services.Configure<OllamaOptions>(builder.Configuration.GetSection(OllamaOptions.Section));
 builder.Services.AddSingleton<ChatAssets>();
 builder.Services.AddSingleton<ChatQuota>();

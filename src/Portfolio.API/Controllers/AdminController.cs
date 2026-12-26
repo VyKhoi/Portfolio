@@ -33,7 +33,31 @@ public class AdminController : ControllerBase
         var now = DateTime.UtcNow;
         var since = now.AddDays(-7);
 
-        var visitorSessions = _db.ChatSessions.AsNoTracking().Where(s => !s.IsTest);
+        var sigmaChat = await BuildChatSummaryAsync(ChatBotIds.Sigma, since, now, includeRefused: true, cancellationToken);
+        var chickenChat = await BuildChatSummaryAsync(ChatBotIds.Chicken, since, now, includeRefused: false, cancellationToken);
+
+        return Ok(new
+        {
+            inbox = new
+            {
+                unread = await _db.ContactMessages.CountAsync(m => m.Status == "Pending", cancellationToken),
+                total = await _db.ContactMessages.CountAsync(cancellationToken),
+            },
+            chat = sigmaChat,
+            chickenChat,
+            ollama = await OllamaAsync(cancellationToken),
+            build = new
+            {
+                commit = Environment.GetEnvironmentVariable("BUILD_COMMIT") ?? "",
+                time = Environment.GetEnvironmentVariable("BUILD_TIME") ?? "",
+            },
+            serverTime = now,
+        });
+    }
+
+    private async Task<object> BuildChatSummaryAsync(string bot, DateTime since, DateTime now, bool includeRefused, CancellationToken cancellationToken)
+    {
+        var visitorSessions = _db.ChatSessions.AsNoTracking().Where(s => !s.IsTest && s.Bot == bot);
         var replies = await _db.ChatMessages.AsNoTracking()
             .Where(m => m.Role == "assistant" && m.TotalMs != null && m.CreatedAt >= since)
             .Where(m => visitorSessions.Any(s => s.SessionId == m.SessionId))
@@ -49,30 +73,15 @@ public class AdminController : ControllerBase
             return new { date = day.ToString("yyyy-MM-dd"), replies = inDay.Count, medianMs = Median(inDay.Select(r => r.TotalMs!.Value)) };
         });
 
-        return Ok(new
+        return new
         {
-            inbox = new
-            {
-                unread = await _db.ContactMessages.CountAsync(m => m.Status == "Pending", cancellationToken),
-                total = await _db.ContactMessages.CountAsync(cancellationToken),
-            },
-            chat = new
-            {
-                sessions7d = await visitorSessions.CountAsync(s => s.LastMessageAt >= since, cancellationToken),
-                replies7d = replies.Count,
-                medianReplyMs = Median(replies.Select(r => r.TotalMs!.Value)),
-                medianFirstTokenMs = Median(replies.Where(r => r.FirstTokenMs != null).Select(r => r.FirstTokenMs!.Value)),
-                refused7d = _quota.RefusedSince(since),
-                days,
-            },
-            ollama = await OllamaAsync(cancellationToken),
-            build = new
-            {
-                commit = Environment.GetEnvironmentVariable("BUILD_COMMIT") ?? "",
-                time = Environment.GetEnvironmentVariable("BUILD_TIME") ?? "",
-            },
-            serverTime = now,
-        });
+            sessions7d = await visitorSessions.CountAsync(s => s.LastMessageAt >= since, cancellationToken),
+            replies7d = replies.Count,
+            medianReplyMs = Median(replies.Select(r => r.TotalMs!.Value)),
+            medianFirstTokenMs = Median(replies.Where(r => r.FirstTokenMs != null).Select(r => r.FirstTokenMs!.Value)),
+            refused7d = includeRefused ? _quota.RefusedSince(since) : 0,
+            days,
+        };
     }
 
     private static int? Median(IEnumerable<int> values)

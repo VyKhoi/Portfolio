@@ -8,6 +8,8 @@ namespace Portfolio.API.Features.Chat;
 
 public record LlmMessage(string Role, string Content);
 
+public record LlmRequestOptions(int? NumCtx = null, int? NumPredict = null);
+
 public class LlmUnavailableException : Exception
 {
     public LlmUnavailableException(string message, Exception? inner = null) : base(message, inner) { }
@@ -17,6 +19,10 @@ public interface ILlmClient
 {
     /// <summary>Streams the reply. Throws <see cref="LlmUnavailableException"/> when the model cannot answer.</summary>
     IAsyncEnumerable<string> StreamAsync(IReadOnlyList<LlmMessage> messages, CancellationToken cancellationToken);
+
+    /// <summary>Streams the reply with optional per-bot context/token overrides.</summary>
+    IAsyncEnumerable<string> StreamAsync(IReadOnlyList<LlmMessage> messages, LlmRequestOptions? requestOptions, CancellationToken cancellationToken)
+        => StreamAsync(messages, cancellationToken);
 
     /// <summary>Loads the model and fills its prompt cache so the first visitor does not pay for it.</summary>
     Task WarmUpAsync(string systemPrompt, CancellationToken cancellationToken);
@@ -37,11 +43,21 @@ public class OllamaClient : ILlmClient
         _http.Timeout = TimeSpan.FromSeconds(_options.FirstByteTimeoutSeconds);
     }
 
+    public IAsyncEnumerable<string> StreamAsync(
+        IReadOnlyList<LlmMessage> messages,
+        CancellationToken cancellationToken)
+        => StreamAsync(messages, null, cancellationToken);
+
     public async IAsyncEnumerable<string> StreamAsync(
         IReadOnlyList<LlmMessage> messages,
+        LlmRequestOptions? requestOptions,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        using var response = await SendAsync(messages, _options.NumPredict, cancellationToken);
+        using var response = await SendAsync(
+            messages,
+            requestOptions?.NumPredict ?? _options.NumPredict,
+            requestOptions?.NumCtx ?? _options.NumCtx,
+            cancellationToken);
         using var reader = new StreamReader(await response.Content.ReadAsStreamAsync(cancellationToken));
 
         while (await ReadLineAsync(reader, cancellationToken) is { } line)
@@ -60,11 +76,12 @@ public class OllamaClient : ILlmClient
         using var response = await SendAsync(
             new[] { new LlmMessage("system", systemPrompt), new LlmMessage("user", "hello") },
             numPredict: 1,
+            numCtx: _options.NumCtx,
             cancellationToken);
         await response.Content.ReadAsStringAsync(cancellationToken);
     }
 
-    private async Task<HttpResponseMessage> SendAsync(IReadOnlyList<LlmMessage> messages, int numPredict, CancellationToken cancellationToken)
+    private async Task<HttpResponseMessage> SendAsync(IReadOnlyList<LlmMessage> messages, int numPredict, int numCtx, CancellationToken cancellationToken)
     {
         var body = new
         {
@@ -81,7 +98,7 @@ public class OllamaClient : ILlmClient
                 top_k = _options.TopK,
                 repeat_penalty = _options.RepeatPenalty,
                 num_predict = numPredict,
-                num_ctx = _options.NumCtx,
+                num_ctx = numCtx,
                 num_thread = _options.NumThread,
                 num_gpu = _options.NumGpu,
             },

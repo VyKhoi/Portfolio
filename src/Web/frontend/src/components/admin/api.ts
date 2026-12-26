@@ -113,6 +113,9 @@ export interface ContactMessage {
 export interface ChatSession {
   id: number
   sessionId: string
+  bot?: 'sigma' | 'chicken'
+  workspaceCode?: string | null
+  messageCount?: number
   startedAt: string
   lastMessageAt: string
   isTest: boolean
@@ -137,16 +140,19 @@ export interface Fact {
   enabled: boolean
 }
 
+export interface ChatSummary {
+  sessions7d: number
+  replies7d: number
+  medianReplyMs: number | null
+  medianFirstTokenMs: number | null
+  refused7d: number
+  days: { date: string; replies: number; medianMs: number | null }[]
+}
+
 export interface Status {
   inbox: { unread: number; total: number }
-  chat: {
-    sessions7d: number
-    replies7d: number
-    medianReplyMs: number | null
-    medianFirstTokenMs: number | null
-    refused7d: number
-    days: { date: string; replies: number; medianMs: number | null }[]
-  }
+  chat: ChatSummary
+  chickenChat?: ChatSummary
   ollama: { online: boolean; model: string; loaded: boolean; gpuPercent: number | null }
   build: { commit: string; time: string }
   serverTime: string

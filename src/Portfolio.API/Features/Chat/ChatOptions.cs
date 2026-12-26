@@ -6,12 +6,22 @@ public class ChatOptions
 
     public string AssetsPath { get; set; } = "ai";
     public int MaxMessageLength { get; set; } = 350;
+    public int ChickenMaxMessageLength { get; set; } = 600;
     public int HistoryMessages { get; set; } = 4;
     public int QuotaMessages { get; set; } = 15;
     public int QuotaWindowMinutes { get; set; } = 10;
     public int MaxConcurrentGenerations { get; set; } = 2;
     public int GenerationWaitSeconds { get; set; } = 15;
     public int MaxHighlightsPerJob { get; set; } = 3;
+    public int ChickenNumCtx { get; set; } = 4096;
+    public int ChickenNumPredict { get; set; } = 220;
+}
+
+public class ChickenAIOptions
+{
+    public const string Section = "ChickenAI";
+
+    public string ApiKey { get; set; } = string.Empty;
 }
 
 public class OllamaOptions

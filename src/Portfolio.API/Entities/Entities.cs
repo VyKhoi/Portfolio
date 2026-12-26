@@ -96,6 +96,10 @@ public class ChatSession
 {
     public int Id { get; set; }
     public string SessionId { get; set; } = string.Empty;
+    /// <summary>Which assistant owns this session: "sigma" (Portfolio) or "chicken" (ChickenNote).</summary>
+    public string Bot { get; set; } = "sigma";
+    /// <summary>Optional ChickenNote workspace code (#code) so the admin report groups guide chats by workspace.</summary>
+    public string? WorkspaceCode { get; set; }
     public DateTime StartedAt { get; set; } = DateTime.UtcNow;
     public DateTime LastMessageAt { get; set; } = DateTime.UtcNow;
     /// <summary>Started from "Ask a test question" in the admin console: no quota, left out of the stats.</summary>

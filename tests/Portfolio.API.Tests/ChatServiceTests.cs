@@ -1,8 +1,11 @@
-using System.Runtime.CompilerServices;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using Portfolio.API.Controllers;
 using Portfolio.API.Data;
 using Portfolio.API.Entities;
 using Portfolio.API.Features.Chat;
@@ -17,14 +20,22 @@ public class ChatServiceTests
     private sealed class FakeLlm : ILlmClient
     {
         public List<IReadOnlyList<LlmMessage>> Calls { get; } = new();
+        public List<LlmRequestOptions?> RequestOptions { get; } = new();
         public string[] Tokens { get; set; } = { "Hello", " there" };
         public Exception? Failure { get; set; }
 
+        public IAsyncEnumerable<string> StreamAsync(
+            IReadOnlyList<LlmMessage> messages,
+            CancellationToken cancellationToken)
+            => StreamAsync(messages, null, cancellationToken);
+
         public async IAsyncEnumerable<string> StreamAsync(
             IReadOnlyList<LlmMessage> messages,
-            [EnumeratorCancellation] CancellationToken cancellationToken)
+            LlmRequestOptions? requestOptions,
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
         {
             Calls.Add(messages);
+            RequestOptions.Add(requestOptions);
             await Task.Yield();
             if (Failure != null) throw Failure;
             foreach (var token in Tokens) yield return token;
@@ -274,4 +285,170 @@ public class ChatServiceTests
     [InlineData("has spaces in it", false)]
     public void Session_ids_are_validated(string id, bool valid)
         => Assert.Equal(valid, ChatSessionId.IsValid(id));
+
+    [Fact]
+    public async Task Chicken_prompt_uses_persona_knowledge_and_only_chicken_facts()
+    {
+        var harness = new Harness();
+        harness.Db.AssistantFacts.AddRange(
+            new AssistantFact { Key = "chicken_tip", Label = "Hot tip", ValueVi = "Meo", ValueEn = "Use Ctrl+B", Order = 10, Enabled = true },
+            new AssistantFact { Key = "chicken_off", Label = "Off", ValueVi = "Off", ValueEn = "hidden chicken fact", Order = 11, Enabled = false });
+        await harness.Db.SaveChangesAsync();
+
+        var builder = new ChatPromptBuilder(harness.Db, harness.Assets, Options.Create(new ChatOptions()));
+        var chickenPrompt = await builder.BuildAsync(ChatBotIds.Chicken, CancellationToken.None);
+        var sigmaPrompt = await builder.BuildAsync(ChatBotIds.Sigma, CancellationToken.None);
+
+        Assert.StartsWith(harness.Assets.PersonaFor(ChatBotIds.Chicken), chickenPrompt);
+        Assert.Contains("Use Ctrl+B", chickenPrompt);
+        Assert.DoesNotContain("hidden chicken fact", chickenPrompt);
+        Assert.DoesNotContain("a@b.c", chickenPrompt);
+        Assert.DoesNotContain("Dev at Independent Team", chickenPrompt);
+
+        Assert.DoesNotContain("Use Ctrl+B", sigmaPrompt);
+    }
+
+    [Fact]
+    public async Task Chicken_turn_persists_bot_workspace_code_and_uses_higher_limits()
+    {
+        var harness = new Harness();
+        var longQuestion = new string('q', 450);
+
+        await harness.Service.HandleAsync(
+            new ChatTurn("chick-sess-0001", longQuestion, "es", null, "2.2.2.2", Bot: ChatBotIds.Chicken, WorkspaceCode: "TestRoom"),
+            harness.Output,
+            CancellationToken.None);
+
+        Assert.Empty(harness.Output.Notices);
+        Assert.Equal("Hello there", harness.Output.Tokens);
+        var session = await harness.Db.ChatSessions.SingleAsync();
+        Assert.Equal(ChatBotIds.Chicken, session.Bot);
+        Assert.Equal("testroom", session.WorkspaceCode);
+        var reqOpts = Assert.Single(harness.Llm.RequestOptions);
+        Assert.NotNull(reqOpts);
+        Assert.Equal(4096, reqOpts!.NumCtx);
+        Assert.Equal(220, reqOpts.NumPredict);
+        Assert.True(harness.Notifications.Reader.TryRead(out var note));
+        Assert.Equal(ChatBotIds.Chicken, note.Bot);
+        Assert.Equal("testroom", note.WorkspaceCode);
+        Assert.DoesNotContain("qqqq", note.ToString());
+    }
+
+    [Theory]
+    [InlineData("¿Cómo exportar PDF?", "es", "es")]
+    [InlineData("Não consigo colar imagem", "pt", "pt")]
+    [InlineData("Tô đậm chữ thì bấm sao?", "en", "vi")]
+    [InlineData("PDFを書き出す方法は？", "en", "ja")]
+    [InlineData("PDF कैसे सेव करें?", "en", "hi")]
+    [InlineData("How do I bold text?", "en", "en")]
+    [InlineData("cach xuat pdf", "vi", "vi")]
+    public void Chicken_language_detection_handles_all_six_languages(string message, string page, string expected)
+        => Assert.Equal(expected, ChatLanguage.ForReplyForBot(ChatBotIds.Chicken, message, page));
+
+    [Fact]
+    public async Task Cross_bot_session_id_collision_does_not_mix_messages()
+    {
+        var harness = new Harness();
+
+        await harness.Service.HandleAsync(new ChatTurn(SessionId, "Sigma question", "en", null, "1.1.1.1", Bot: ChatBotIds.Sigma), harness.Output, default);
+        await harness.Service.HandleAsync(new ChatTurn(SessionId, "Chicken question", "en", null, "1.1.1.1", Bot: ChatBotIds.Chicken, WorkspaceCode: "room1"), harness.Output, default);
+
+        var sessions = await harness.Db.ChatSessions.AsNoTracking().ToListAsync();
+        Assert.Equal(2, sessions.Count);
+        var sigma = Assert.Single(sessions, s => s.Bot == ChatBotIds.Sigma);
+        var chicken = Assert.Single(sessions, s => s.Bot == ChatBotIds.Chicken);
+        Assert.Equal(SessionId, sigma.SessionId);
+        Assert.NotEqual(SessionId, chicken.SessionId);
+        Assert.Equal(new[] { "Sigma question", "Hello there" },
+            await harness.Db.ChatMessages.Where(m => m.SessionId == sigma.SessionId).OrderBy(m => m.Id).Select(m => m.Content).ToListAsync());
+        Assert.Equal(new[] { "Chicken question", "Hello there" },
+            await harness.Db.ChatMessages.Where(m => m.SessionId == chicken.SessionId).OrderBy(m => m.Id).Select(m => m.Content).ToListAsync());
+    }
+
+    [Fact]
+    public async Task ChickenAIController_enforces_key_env_fallback_and_isolates_history()
+    {
+        var prevEnv = Environment.GetEnvironmentVariable("CHICKEN_AI_KEY");
+        try
+        {
+            Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", null);
+            var harness = new Harness();
+            var unconfigured = new ChickenAIController(harness.Db, harness.Service, Options.Create(new ChickenAIOptions()))
+            {
+                ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
+            };
+            var res503 = await unconfigured.GetHistory("chicken-123456", CancellationToken.None);
+            Assert.Equal(StatusCodes.Status503ServiceUnavailable, Assert.IsType<ObjectResult>(res503).StatusCode);
+
+            // Env var fallback must work even though ChickenAIOptions.ApiKey defaults to string.Empty
+            Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", "test-bridge-secret");
+            var wrongCtx = new DefaultHttpContext();
+            wrongCtx.Request.Headers[ChickenAIController.KeyHeader] = "wrong-key";
+            var controller = new ChickenAIController(harness.Db, harness.Service, Options.Create(new ChickenAIOptions()))
+            {
+                ControllerContext = new ControllerContext { HttpContext = wrongCtx },
+            };
+            Assert.IsType<UnauthorizedObjectResult>(await controller.GetHistory("chicken-123456", CancellationToken.None));
+
+            var okCtx = new DefaultHttpContext();
+            okCtx.Request.Headers[ChickenAIController.KeyHeader] = "test-bridge-secret";
+            okCtx.Response.Body = new MemoryStream();
+            controller.ControllerContext = new ControllerContext { HttpContext = okCtx };
+            await controller.ChatStream(
+                new ChickenAIController.ChickenChatRequest("chicken-123456", "demo1", "How do I bold?", "en", null, "5.5.5.5"),
+                CancellationToken.None);
+
+            okCtx.Response.Body.Position = 0;
+            var sse = await new StreamReader(okCtx.Response.Body).ReadToEndAsync();
+            Assert.Contains("\"token\":\"Hello\"", sse);
+            Assert.Contains("\"token\":\" there\"", sse);
+            Assert.Contains("data: [DONE]", sse);
+
+            // Chicken history visible via bridge key, hidden from public Portfolio history endpoint
+            var histOk = Assert.IsType<OkObjectResult>(await controller.GetHistory("chicken-123456", CancellationToken.None));
+            var histJson = JsonSerializer.Serialize(histOk.Value);
+            Assert.Contains("How do I bold?", histJson);
+
+            var publicAi = new AIController(harness.Db, harness.Service);
+            var publicHist = Assert.IsType<OkObjectResult>(await publicAi.GetVisitorHistory("chicken-123456"));
+            Assert.Equal("[]", JsonSerializer.Serialize(publicHist.Value));
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", prevEnv);
+        }
+    }
+
+    [Fact]
+    public async Task AdminController_separates_sigma_and_chicken_chat_summaries()
+    {
+        var harness = new Harness();
+        var now = DateTime.UtcNow;
+        harness.Db.ChatSessions.AddRange(
+            new ChatSession { SessionId = "sigma-sess-0001", Bot = ChatBotIds.Sigma, StartedAt = now, LastMessageAt = now },
+            new ChatSession { SessionId = "chick-sess-0002", Bot = ChatBotIds.Chicken, WorkspaceCode = "alpha", StartedAt = now, LastMessageAt = now });
+        harness.Db.ChatMessages.AddRange(
+            new ChatMessage { SessionId = "sigma-sess-0001", Role = "assistant", Content = "s1", Source = "model", TotalMs = 500, FirstTokenMs = 100, CreatedAt = now },
+            new ChatMessage { SessionId = "chick-sess-0002", Role = "assistant", Content = "c1", Source = "model", TotalMs = 800, FirstTokenMs = 200, CreatedAt = now },
+            new ChatMessage { SessionId = "chick-sess-0002", Role = "assistant", Content = "c2", Source = "model", TotalMs = 900, FirstTokenMs = 250, CreatedAt = now });
+        await harness.Db.SaveChangesAsync();
+
+        var controller = new AdminController(
+            harness.Db,
+            new ChatQuota(new MemoryCache(new MemoryCacheOptions()), Options.Create(new ChatOptions())),
+            Options.Create(new OllamaOptions { BaseUrl = "http://127.0.0.1:1" }),
+            new EmptyHttpClientFactory());
+
+        var result = Assert.IsType<OkObjectResult>(await controller.GetStatus(CancellationToken.None));
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(result.Value));
+        Assert.Equal(1, doc.RootElement.GetProperty("chat").GetProperty("sessions7d").GetInt32());
+        Assert.Equal(1, doc.RootElement.GetProperty("chat").GetProperty("replies7d").GetInt32());
+        Assert.Equal(1, doc.RootElement.GetProperty("chickenChat").GetProperty("sessions7d").GetInt32());
+        Assert.Equal(2, doc.RootElement.GetProperty("chickenChat").GetProperty("replies7d").GetInt32());
+    }
+
+    private sealed class EmptyHttpClientFactory : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new() { Timeout = TimeSpan.FromMilliseconds(200) };
+    }
 }

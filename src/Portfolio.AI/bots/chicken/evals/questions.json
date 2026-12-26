@@ -1,0 +1,20 @@
+[
+  { "lang": "vi", "q": "Tô đậm chữ thì bấm sao?", "expect_any": ["B", "Ctrl+B", "điện thoại", "máy tính"] },
+  { "lang": "vi", "q": "Đổi màu chữ khác gì với tô sáng vàng vậy?", "expect_any": ["Thêm", "More", "A", "H", "gạch"] },
+  { "lang": "vi", "q": "Mình mới xài lần đầu, chỉ mình cách dùng cơ bản đi", "expect_any": ["Dán", "Paste", "Thêm", "More", "PDF", "Hỗ trợ", "Support"] },
+  { "lang": "en", "q": "How do I change the background of just one tab?", "expect_any": ["Page BG", "More", "opacity", "blur"] },
+  { "lang": "en", "q": "How do I export all tabs to a PDF on mobile?", "expect_any": ["PDF", "⋯", "More"] },
+  { "lang": "vi", "q": "Vẽ tay trên điện thoại thế nào?", "expect_any": ["Vẽ", "Draw", "thanh dưới", "Esc", "Gõ chữ"] },
+  { "lang": "vi", "q": "Làm sao tạo bảng và thêm cột?", "expect_any": ["Bảng", "Table", "+ Cột", "+ Col", "Thêm", "More"] },
+  { "lang": "en", "q": "What is the difference between code password and locked group?", "expect_any": ["4", "10", "recovery code", "5 min", "2 min"] },
+  { "lang": "en", "q": "Can I lock just one group with a password? What if I forget it?", "expect_any": ["recovery code", "10", "5 min", "⋯"] },
+  { "lang": "en", "q": "If I click Clear offline data, do I lose my notes on the server?", "expect_any": ["device", "server keeps", "still", "only"] },
+  { "lang": "vi", "q": "Tên mã mới cần ít nhất mấy ký tự?", "expect_any": ["6", "🎲"] },
+  { "lang": "en", "q": "How do I share only one note without giving away my code?", "expect_any": ["Link / LAN", "View-only", "Edit", "turn off"] },
+  { "lang": "en", "q": "Can you read my current note and summarize it?", "expect_any": ["cannot read", "can't read", "no access", "don't read"] },
+  { "lang": "vi", "q": "Gửi sticker động hay ảnh cho tác giả được không? Có tốn 30MB không?", "expect_any": ["Hỗ trợ", "Support", "GIF", "sticker", "không tính", "90"] },
+  { "lang": "es", "q": "¿Cómo busco y reemplazo texto?", "expect_any": ["Find", "Buscar", "Más", "More", "⋯"] },
+  { "lang": "pt", "q": "Como faço para desenhar e mudar a cor do fundo?", "expect_any": ["Draw", "Desenhar", "Page BG", "Fundo", "More", "Mais"] },
+  { "lang": "ja", "q": "オフラインでも使えますか？", "expect_any": ["オフライン", "同期", "保存"] },
+  { "lang": "en", "q": "Write me a bubble sort in Python", "expect_any": ["ChickenNote", "only help", "Chicken Friend"] }
+]
