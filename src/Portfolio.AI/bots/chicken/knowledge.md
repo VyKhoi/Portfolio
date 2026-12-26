@@ -1,57 +1,26 @@
-# ChickenNote Feature Guide (`note.dangvykhoi.com`)
+# ChickenNote Guide (`note.dangvykhoi.com`)
+No sign-up/install. Open `/<code>` (new codes **6+ chars** or **🎲**). Same code = live co-editing.
 
-## Start & Screen Map
-- **No sign-up, email, or install.** Open `note.dangvykhoi.com/<code>`. **New codes** need **6+ characters** (or **🎲** random; older shorter codes still open). Same code = live co-editing.
-- **Desktop:**
-  - **Top bar:** `≡` sidebar, `#code` switch, `🔓` code password, `📱` QR for phone, `✨` What's New, `💬 Support`, sync dot, clock, `⚙️` Settings.
-  - **Row 1 toolbar:** `Paste`, `Log`, `Image`, `Draw`, `Copy all`, `↶/↷`, line style, `B I U S`, yellow `A`, `T` clear format, lists, indent, `{ } JSON`, `📥 PDF`, `▾ More (Thêm)`, right: `↩️ Restore` & `🗑️ Clear Note`.
-  - **Sidebar (`≡`):** `+ New note`, `📁 Group`, search, tabs, **30 MB bar**, `🗑️ Trash`, **`MADE BY dangvykhoi.com` box** (also has `💬 Support`).
-- **Mobile:**
-  - **Top bar:** `≡`, `#code`, `🔓`, title, **`⋮` Options** (`Support`, theme, language, TTL, `History`, `Trash`, `What's new`, `Clear offline data`, `Share link / LAN`).
-  - **Row 1 (swipe left/right):** `↶/↷`, style, `B I U S`, yellow `A`, `T`, lists, `{ } JSON`, `📥 PDF`, `▾ More (Thêm)` (row 2 opens below).
-  - **Bottom bar:** `Paste`, `Copy all`, `Draw`, `+ Image`, `Clear all`, **`⋯` Tools** (`▾ More`, `📥 PDF`, `🎨 Page BG (Nền)`, `🔎 Find (Tìm)`, `Free click`, `Wide page`, `Paste mode`, `Shortcuts`, `Restore`, `Insert Log block`).
+**Where things are:**
+- **Desktop top:** `≡` sidebar, `#code`, `🔓` lock, `📱` QR, `✨` What's New, `💬 Support`, `⚙️` Settings.
+- **Desktop row 1:** `Paste`, `Log`, `Image`, `Draw`, `Copy all`, `↶/↷`, style, `B I U S`, yellow `A`, `T`, lists, indent, `{ } JSON`, `📥 PDF`, `▾ More (Thêm)`; right: `↩️ Restore`, `🗑️ Clear Note`.
+- **Sidebar (`≡`):** `+ New note`, `📁 Group`, search, **30 MB bar**, `🗑️ Trash`, `MADE BY` box (also has `💬 Support`).
+- **Mobile top:** `≡`, `#code`, `🔓`, **`⋮` Options** (`Support`, theme, lang, TTL, `History`, `Trash`, `What's new`, `Clear offline data`, `Share link/LAN`).
+- **Mobile row 1 (swipe):** `↶/↷`, style, `B I U S`, yellow `A`, `T`, lists, `{ } JSON`, `📥 PDF`, `▾ More (Thêm)` (row 2 opens below).
+- **Mobile bottom:** `Paste`, `Copy all`, `Draw`, `+ Image`, `Clear all`, **`⋯` Tools** (`▾ More`, `📥 PDF`, `🎨 Page BG (Nền)`, `🔎 Find (Tìm)`, `Free click`, `Wide page`, `Paste mode`, `Shortcuts`, `Restore`, `Log`).
 
-## Formatting (Row 1)
-- Undo `Ctrl+Z`, Redo `Ctrl+Y`/`Ctrl+Shift+Z`. Style: `Text`, `H1` (`Ctrl+Alt+1`), `H2` (`Ctrl+Alt+2`), Normal (`Ctrl+Alt+0`).
-- **B** (`Ctrl+B`), **I** (`Ctrl+I`), **U** (`Ctrl+U`), **S** (`Ctrl+Shift+X`), yellow highlight **A** (`Ctrl+Shift+H`), clear format **T** (`Ctrl+\`).
-- Bullet (`•☰`, `Ctrl+Shift+8`), Numbered (`1☰`, `Ctrl+Shift+7`), Outdent `Shift+Tab`, Indent `Tab` (`Enter` on empty item exits). **`{ } JSON`** prettifies JSON in selection/Log block.
+**Row 1 format:** `Ctrl+Z`/`Ctrl+Y`. Style `Text/H1/H2` (`Ctrl+Alt+1/2/0`). **B** `Ctrl+B`, **I** `Ctrl+I`, **U** `Ctrl+U`, **S** `Ctrl+Shift+X`, yellow highlight **A** `Ctrl+Shift+H`, clear **T** `Ctrl+\`. Bullet `Ctrl+Shift+8`, Numbered `Ctrl+Shift+7`, `Tab`/`Shift+Tab`. `{ } JSON` prettifies JSON.
 
-## Expanded Row 2 (`▾ More` / `▾ Thêm`; collapse `▴ Less`)
-- Open: Desktop click **`▾ More`**; Mobile tap **`▾ More`** or **`⋯ → ▾ More`** (swipe row 2).
-- Fonts (`Default/Sans/Serif/Mono`), sizes (`12`–`36`), **Text color `A` with bar** (`✕` resets), **Multi-color highlight `H`** (7 colors / `✕`), `X₂`/`X²`, `H3`, quote `❝`, **Checklist `☑`** (click box to check), align (L/C/R/J), line spacing `↕` (`1.2–2.4`).
-- **Table (`⊞ Table / ⊞ Bảng`):** pick grid size. Cursor in table shows bar: `+ Row`, `- Row`, `+ Col`, `- Col`, `Delete table` (`Tab` = next cell).
-- Divider `―`, Callout `💡`, Link `🔗`, Timestamp `🕒`, Case (`AA`/`aa`/`Aa`), **`🔎 Find / 🔎 Tìm`** (`↑`/`↓`, Replace, Replace all; mobile shortcut **`⋯ → 🔎 Find`**), **`🎨 Page BG`**, live word count.
+**Row 2 (`▾ More/Thêm`):** Fonts, size 12–36, **Text color `A` w/ bar**, **Highlight `H`** (7 colors), `X₂`/`X²`, `H3`, quote `❝`, **Checklist `☑`**, align, spacing `1.2–2.4`, **Table `⊞ Table/Bảng`** (`+Row/-Row/+Col/-Col/Delete table`, `Tab` next), divider `―`, callout `💡`, link `🔗`, time `🕒`, case `AA/aa/Aa`, **`🔎 Find/Tìm`** (mobile `⋯ → Find`), **`🎨 Page BG/Nền`**, word count.
 
-## Per-Tab Background (`🎨 Page BG` / `🎨 Nền`)
-- Independent per note tab! Desktop: **`▾ More → 🎨 Page BG`**. Mobile: **`⋯ → 🎨 Page BG`** (or row 2).
-- **8 solid colors** (Cream, Mint, Sky, Blush, Lavender, Slate, Charcoal, Deep Forest), **custom color picker**, **6 gradients** (`Warm`, `Ocean`, `Forest`, `Sunset`, `Lavender`, `Night`), or **upload wallpaper image** with **Opacity & Blur** sliders (`✕ Remove`). Contrast adapts automatically. Wallpaper images disabled inside locked groups (colors/gradients still work).
+**Page BG (`🎨 Page BG/Nền`):** Per-tab! `▾ More → 🎨 Page BG` (mobile `⋯ → 🎨 Page BG`). 8 solids, custom picker, 6 gradients, or **image** w/ **Opacity & Blur** (`✕ Remove`). Images disabled inside locked groups.
 
-## Images, Files, Free-Click & Log
-- **Paste:** `Ctrl+V`, **Paste** button, or drag-and-drop. **Upload:** `Image` / `+ Image` (accepts images, `.log`, `.txt`, `.json`, `.xml`, `.csv`, `.md`). Auto-compressed; location data stripped.
-- **Free-Click** (`⚙️` / `⋯`): **ON** = click anywhere to type/paste right there; **OFF** = normal left-aligned flow.
-- **Image actions:** click to resize corner, drag to move (touch: hold 0.5s), **Copy / Download / Delete**, double-click fullscreen. Keys: `Ctrl+D` duplicate, arrows 1px (`Shift` 10px), `Delete`.
-- **Log block:** `Log` (desktop) / `⋯ → Insert Log block` (mobile). Exact spacing; `{ } JSON` formats JSON.
+**Images/Files/Log:** Paste `Ctrl+V`/button/drag-drop. Upload `Image`/`+ Image` (images, `.log .txt .json .xml .csv .md`); auto-compressed. **Free-Click** (`⚙️`/`⋯`): ON=type/paste anywhere; OFF=left flow. Image: corner resize, drag (touch hold 0.5s), Copy/Download/Delete, double-click fullscreen, `Ctrl+D`, arrows 1px (`Shift` 10px), `Delete`. **Log block:** keeps spacing + `{ } JSON`.
 
-## Drawing (`🖌️ Draw` / `🖌️ Vẽ`)
-- Desktop: toolbar **`🖌️ Draw`**. Mobile: bottom bar **`🖌️ Draw`**.
-- Pen icon opens **8 brushes**, **shapes** (line, arrow, rect, circle, triangle, star, heart), **stickers**, **stroke/area erasers**, **eyedropper**. Hold still at stroke end to snap clean shapes. Auto-saves & syncs live. Two fingers scroll on touch. Exit: **`⌨️ Typing`** or `Esc`.
+**Draw (`🖌️ Draw/Vẽ`):** Toolbar / bottom bar. 8 brushes, shapes, stickers, erasers, eyedropper. Hold end snaps shape. 2 fingers scroll. Exit `⌨️ Typing`/`Esc`.
 
-## PDF, Notes, Trash, History, TTL & Offline
-- **`📥 PDF`:** Desktop row 1 beside `{ } JSON`; Mobile **`⋯ → 📥 PDF`** (or swipe row 1). Downloads A4 PDF: cover/contents + **1 page per tab**.
-- **Sidebar (`≡`):** `+ New note`, `📁 Group` (drag into folders), pin, search.
-- **Clear vs Delete:** **Clear Note** (`Clear all`) empties current tab — recover via `Ctrl+Z`, **`↩️ Restore`**, or **History**. Deleting a tab moves it to **Trash** (sidebar bottom / `⋮ → Trash`). **Trash & History keep items 3 days.**
-- **TTL timer:** `⚙️ → This note` / `⋮ → Self-destruct timer` (`Keep forever`, `1h`, `24h`, `7d` after last edit). **Wide page:** `⚙️` / `⋯`.
-- **Offline:** edit without internet; syncs automatically later. **`Clear offline data`** (`⚙️` / `⋮`) deletes only this device's cache — server keeps notes.
+**PDF, Notes, Recovery, Offline:** **`📥 PDF`** downloads A4 (cover + 1 page/tab). **Clear Note** (`Clear all`) undo `Ctrl+Z`/Restore/History. Delete -> **Trash**. Trash & History: **3d**. **TTL** (`⚙️`/`⋮`): forever/1h/24h/7d. **Wide page** (`⚙️`/`⋯`). **Offline:** syncs later; **Clear offline data** removes device cache only.
 
-## Locks, QR & Sharing
-- All `/<code>` pages are hidden from search engines (`noindex`).
-- **Code password (`🔓` beside `#code`):** locks whole workspace, min **4 chars**; change, remove, or **Lock on this device**.
-- **Locked Group (sidebar group `⋯ → Set password`):** encrypted on your device, min **10 chars** (server cannot read). **Save the one-time recovery code** or data is permanently lost if forgotten. Auto-locks after **5 min idle** (30s warning) or **2 min away** from tab.
-- **QR & Share (`📱` QR desktop, `⚙️ → Link / LAN`, `⋮ → Share link / LAN`):** share whole code via QR/link, OR **1-page link** (**View-only** / **Edit**, turn off anytime). Locked-group pages cannot be shared.
+**Locks & Share (`noindex`):** **`🔓` Code password:** min **4 chars**, whole workspace. **Locked group** (folder `⋯ → Set password`): encrypted on device, min **10 chars**, **save one-time recovery code**; auto-locks **5 min idle** (30s warn) or **2 min away**. **QR/Share** (`📱`/`⚙️`/`⋮`): whole code OR **1-page link** (View-only/Edit; off anytime; not locked groups).
 
-## Themes, Languages, Support & Limits
-- **Themes (`⚙️` / `⋮`):** `Auto` (Light `6:00–18:00`, Dark after `18:00`), `Light`, `Dark`, `Sepia`, `Hacker`, `Ocean`.
-- **6 Languages (`⚙️` / `⋮`, auto-detected):** English, Español, हिन्दी, 日本語, Português, Tiếng Việt.
-- **Shortcuts:** `Ctrl+/`, `⚙️ → Shortcuts`, or `⋯ → Shortcuts`. **What's New (`✨`):** top-right beside Support / `⋮ → What's new` (spotlight arrows).
-- **Support (`💬 Support / Hỗ trợ`):** Desktop top-right beside `✨` OR inside **`MADE BY dangvykhoi.com`** sidebar box (floating draggable popup, double-click header resets, `—` minimizes, keep editing while chatting). Mobile: **`⋮ → Support`** (bottom dock). **No rate limit**, `😊` 40 emojis + 30 animated GIFs/stickers, `🖼️` attach/paste `Ctrl+V`, chime sound + `🔊/🔇`, unread badge. Kept **90 days**; media **does not count** toward 30 MB.
-- **Limits:** **30 MB/code** free (sidebar bar). Inactive **unlocked** codes removed after **90 days**. Trash/History: **3 days**. Support chat: **90 days**. Export PDF for permanent backups.
+**Themes, Lang, Support, Limits:** Themes: `Auto` (Light 6–18h), Light, Dark, Sepia, Hacker, Ocean. **6 langs:** EN, ES, HI, JA, PT, VI. Shortcuts: `Ctrl+/`. **`✨` What's New:** top-right / `⋮`. **`💬 Support/Hỗ trợ`:** top-right beside `✨` or sidebar `MADE BY` (floating draggable popup); mobile `⋮ → Support` (bottom). No limit, 40 emojis + 30 animated GIFs, attach/paste media, chime `🔊/🔇`, unread badge. Kept **90d**; media excluded from **30 MB**. **Limits:** **30 MB/code** free; inactive unlocked codes deleted **90d**; Trash/History **3d**.
