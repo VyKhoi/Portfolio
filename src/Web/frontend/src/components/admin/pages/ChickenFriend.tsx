@@ -340,7 +340,7 @@ function ChickenStats() {
 
 // ─── Test Chicken Friend (all 6 languages) ──────────────
 
-const newTestSession = () => `chktest-${Math.random().toString(36).slice(2, 12)}`
+const newTestSession = () => `chktest-${crypto.randomUUID()}`
 
 function ChickenTry() {
   const qc = useQueryClient()

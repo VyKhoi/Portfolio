@@ -26,7 +26,7 @@ export function ProjectPage() {
   const index = PROJECTS.indexOf(project)
   const next = PROJECTS[(index + 1) % PROJECTS.length]
   const home = homePath(lang)
-  const external = !project.url[lang].startsWith('https://dangvykhoi.com')
+  const external = new URL(project.url[lang], 'https://dangvykhoi.com').origin !== 'https://dangvykhoi.com'
   const meta = [
     { label: t.projects.year, value: project.year },
     { label: t.projects.status, value: t.projects.live, live: true },

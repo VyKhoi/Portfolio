@@ -294,7 +294,7 @@ function Stats() {
 
 // ─── Ask a test question ────────────────────────────────
 
-const newTestSession = () => `admintest-${Math.random().toString(36).slice(2, 12)}`
+const newTestSession = () => `admintest-${crypto.randomUUID()}`
 
 function Try() {
   const qc = useQueryClient()
