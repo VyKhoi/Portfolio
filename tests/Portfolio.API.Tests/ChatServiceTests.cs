@@ -48,6 +48,7 @@ public class ChatServiceTests
     {
         public string Tokens { get; private set; } = string.Empty;
         public List<string> Notices { get; } = new();
+        public List<string> Guides { get; } = new();
 
         public Task TokenAsync(string text, CancellationToken cancellationToken)
         {
@@ -58,6 +59,12 @@ public class ChatServiceTests
         public Task NoticeAsync(string text, CancellationToken cancellationToken)
         {
             Notices.Add(text);
+            return Task.CompletedTask;
+        }
+
+        public Task GuideAsync(string guideId, CancellationToken cancellationToken)
+        {
+            Guides.Add(guideId);
             return Task.CompletedTask;
         }
     }
@@ -445,6 +452,66 @@ public class ChatServiceTests
         Assert.Equal(1, doc.RootElement.GetProperty("chat").GetProperty("replies7d").GetInt32());
         Assert.Equal(1, doc.RootElement.GetProperty("chickenChat").GetProperty("sessions7d").GetInt32());
         Assert.Equal(2, doc.RootElement.GetProperty("chickenChat").GetProperty("replies7d").GetInt32());
+    }
+
+    [Fact]
+    public async Task Chicken_guide_tag_is_stripped_across_split_chunks_and_emitted_separately()
+    {
+        var harness = new Harness();
+        harness.Llm.Tokens = new[] { "Click **▾ More → 🎨 Page BG**. ", "[[gui", "de:pa", "ge-bg]]" };
+
+        await harness.Service.HandleAsync(
+            new ChatTurn("guide-sess-0001", "Change background?", "en", null, "4.4.4.4", Bot: ChatBotIds.Chicken, WorkspaceCode: "demo1"),
+            harness.Output,
+            CancellationToken.None);
+
+        Assert.Equal("Click **▾ More → 🎨 Page BG**. ", harness.Output.Tokens);
+        Assert.Equal(new[] { "page-bg" }, harness.Output.Guides);
+        var saved = await harness.Db.ChatMessages.SingleAsync(m => m.Role == "assistant");
+        Assert.Equal("Click **▾ More → 🎨 Page BG**.", saved.Content);
+        Assert.DoesNotContain("[[guide", saved.Content);
+    }
+
+    [Fact]
+    public async Task Chicken_invalid_guide_tag_is_dropped_and_normal_brackets_pass_through()
+    {
+        var harness = new Harness();
+        harness.Llm.Tokens = new[] { "Press [Enter] to exit. ", "[[guide:does-not-exist]]" };
+
+        await harness.Service.HandleAsync(
+            new ChatTurn("guide-sess-0002", "Exit list?", "en", null, "4.4.4.4", Bot: ChatBotIds.Chicken, WorkspaceCode: "demo1"),
+            harness.Output,
+            CancellationToken.None);
+
+        Assert.Equal("Press [Enter] to exit. ", harness.Output.Tokens);
+        Assert.Empty(harness.Output.Guides);
+
+        // Controller SSE emission test
+        var prevEnv = Environment.GetEnvironmentVariable("CHICKEN_AI_KEY");
+        try
+        {
+            Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", "sse-guide-key");
+            harness.Llm.Tokens = new[] { "Use **B** [[guide:bold]]" };
+            var ctx = new DefaultHttpContext();
+            ctx.Request.Headers[ChickenAIController.KeyHeader] = "sse-guide-key";
+            ctx.Response.Body = new MemoryStream();
+            var ctrl = new ChickenAIController(harness.Db, harness.Service, Options.Create(new ChickenAIOptions()))
+            {
+                ControllerContext = new ControllerContext { HttpContext = ctx },
+            };
+            await ctrl.ChatStream(
+                new ChickenAIController.ChickenChatRequest("guide-sess-0003", "demo1", "Bold?", "en", null, "4.4.4.5"),
+                CancellationToken.None);
+            ctx.Response.Body.Position = 0;
+            var sse = await new StreamReader(ctx.Response.Body).ReadToEndAsync();
+            Assert.Contains("\"guide\":\"bold\"", sse);
+            Assert.DoesNotContain("[[guide", sse);
+            Assert.True(sse.IndexOf("\"guide\":\"bold\"", StringComparison.Ordinal) < sse.IndexOf("[DONE]", StringComparison.Ordinal));
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", prevEnv);
+        }
     }
 
     private sealed class EmptyHttpClientFactory : IHttpClientFactory

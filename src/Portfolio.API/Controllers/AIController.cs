@@ -225,6 +225,9 @@ public class AIController : ControllerBase
         public Task NoticeAsync(string text, CancellationToken cancellationToken)
             => WriteAsync(_response, JsonSerializer.Serialize(new { notice = text }), cancellationToken);
 
+        public Task GuideAsync(string guideId, CancellationToken cancellationToken)
+            => WriteAsync(_response, JsonSerializer.Serialize(new { guide = guideId }), cancellationToken);
+
         public static async Task WriteAsync(HttpResponse response, string data, CancellationToken cancellationToken)
         {
             await response.Body.WriteAsync(Encoding.UTF8.GetBytes($"data: {data}\n\n"), cancellationToken);

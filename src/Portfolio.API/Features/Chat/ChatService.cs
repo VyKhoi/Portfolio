@@ -23,6 +23,7 @@ public interface IChatOutput
 {
     Task TokenAsync(string text, CancellationToken cancellationToken);
     Task NoticeAsync(string text, CancellationToken cancellationToken);
+    Task GuideAsync(string guideId, CancellationToken cancellationToken) => Task.CompletedTask;
 }
 
 public class ChatService
@@ -120,14 +121,40 @@ public class ChatService
         }
 
         var reply = new StringBuilder();
+        var guideFilter = bot == ChatBotIds.Chicken ? new GuideTagFilter() : null;
         int? firstTokenMs = null;
         try
         {
             await foreach (var token in _llm.StreamAsync(messages, reqOptions, cancellationToken))
             {
                 firstTokenMs ??= (int)clock.ElapsedMilliseconds;
-                reply.Append(token);
-                await output.TokenAsync(token, cancellationToken);
+                if (guideFilter == null)
+                {
+                    reply.Append(token);
+                    await output.TokenAsync(token, cancellationToken);
+                }
+                else
+                {
+                    var visible = guideFilter.Push(token);
+                    if (visible.Length > 0)
+                    {
+                        reply.Append(visible);
+                        await output.TokenAsync(visible, cancellationToken);
+                    }
+                }
+            }
+            if (guideFilter != null)
+            {
+                var tail = guideFilter.Flush();
+                if (tail.Length > 0)
+                {
+                    reply.Append(tail);
+                    await output.TokenAsync(tail, cancellationToken);
+                }
+                if (guideFilter.GuideId is { } guideId)
+                {
+                    await output.GuideAsync(guideId, cancellationToken);
+                }
             }
         }
         catch (LlmUnavailableException ex)
