@@ -1,11 +1,11 @@
 {
   "replyLanguage": {
-    "en": "[Reply naturally in English, 1-2 short lines, no emoji spam. If broad/ambiguous (color, delete, lock, share, bg, add), ask which option + [[ask:Opt1|Opt2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
-    "vi": "[Reply naturally in Vietnamese, 1-2 short lines, no emoji spam. If broad/ambiguous (tô màu, xoá, khoá, chia sẻ, nền, chèn), ask which option + [[ask:Lựa chọn 1|Lựa chọn 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
-    "es": "[Reply naturally in Spanish, 1-2 short lines, no emoji spam. If broad/ambiguous (color, borrar, bloquear, compartir, fondo), ask which option + [[ask:Opción 1|Opción 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
-    "pt": "[Reply naturally in Portuguese, 1-2 short lines, no emoji spam. If broad/ambiguous (cor, apagar, bloquear, compartilhar, fundo), ask which option + [[ask:Opção 1|Opção 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
-    "ja": "[Reply naturally in Japanese, 1-2 short lines, no emoji spam. If broad/ambiguous (色, 削除, ロック, 共有, 背景), ask which option + [[ask:選択1|選択2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
-    "hi": "[Reply naturally in Hindi, 1-2 short lines, no emoji spam. If broad/ambiguous (रंग, हटाना, लॉक, शेयर, बैकग्राउंड), ask which option + [[ask:विकल्प 1|विकल्प 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]"
+    "en": "[Reply in English, 1-2 short lines, no emoji spam. Broad/ambiguous (color, delete, lock, share, bg, add)? Ask + [[ask:Opt1|Opt2]] in English, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]",
+    "vi": "[Reply in Vietnamese, 1-2 short lines, no emoji spam. Broad/ambiguous (tô màu, xoá, khoá, chia sẻ, nền, chèn)? Ask + [[ask:Lựa chọn 1|Lựa chọn 2]] in Vietnamese, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]",
+    "es": "[Reply in Spanish, 1-2 short lines, no emoji spam. Broad/ambiguous (color, borrar, bloquear, compartir, fondo)? Ask + [[ask:Opción 1|Opción 2]] in Spanish, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]",
+    "pt": "[Reply in Portuguese, 1-2 short lines, no emoji spam. Broad/ambiguous (cor, apagar, bloquear, compartilhar, fundo)? Ask + [[ask:Opção 1|Opção 2]] in Portuguese, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]",
+    "ja": "[Reply in Japanese, 1-2 short lines, no emoji spam. Broad/ambiguous (色, 削除, ロック, 共有, 背景)? Ask + [[ask:選択1|選択2]] in Japanese, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]",
+    "hi": "[Reply in Hindi, 1-2 short lines, no emoji spam. Broad/ambiguous (रंग, हटाना, लॉक, शेयर, बैकग्राउंड)? Ask + [[ask:विकल्प 1|विकल्प 2]] in Hindi, NO [[guide:]]. Specific feature? Name exact button + [[guide:<id>]]. Refusal/small talk? NO tags.]"
   },
   "honeypot": {
     "en": "Noted.",
