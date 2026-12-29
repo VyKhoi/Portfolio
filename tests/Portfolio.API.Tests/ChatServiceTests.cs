@@ -49,6 +49,7 @@ public class ChatServiceTests
         public string Tokens { get; private set; } = string.Empty;
         public List<string> Notices { get; } = new();
         public List<string> Guides { get; } = new();
+        public List<IReadOnlyList<string>> Choices { get; } = new();
 
         public Task TokenAsync(string text, CancellationToken cancellationToken)
         {
@@ -65,6 +66,12 @@ public class ChatServiceTests
         public Task GuideAsync(string guideId, CancellationToken cancellationToken)
         {
             Guides.Add(guideId);
+            return Task.CompletedTask;
+        }
+
+        public Task ChoicesAsync(IReadOnlyList<string> choices, CancellationToken cancellationToken)
+        {
+            Choices.Add(choices);
             return Task.CompletedTask;
         }
     }
@@ -512,6 +519,57 @@ public class ChatServiceTests
         {
             Environment.SetEnvironmentVariable("CHICKEN_AI_KEY", prevEnv);
         }
+    }
+
+    [Fact]
+    public async Task Chicken_ask_tag_strips_choices_suppresses_guide_and_streams_sse()
+    {
+        var harness = new Harness();
+        harness.Llm.Tokens = new[]
+        {
+            "Bạn muốn tô màu gì? ",
+            "[[as",
+            "k:Màu chữ|Tô sáng|Nền trang|Vẽ tay|ExtraIgnored|<b>XSS</b>]]",
+            " [[guide:text-color]]"
+        };
+
+        await harness.Service.HandleAsync(
+            new ChatTurn("ask-sess-0001", "tô màu sao?", "vi", null, "4.4.4.6", Bot: ChatBotIds.Chicken, WorkspaceCode: "demo1", Device: "mobile"),
+            harness.Output,
+            CancellationToken.None);
+
+        Assert.Equal("Bạn muốn tô màu gì?  ", harness.Output.Tokens);
+        Assert.Empty(harness.Output.Guides); // clarifying turn must NOT show Show me prematurely
+        var choices = Assert.Single(harness.Output.Choices);
+        Assert.Equal(new[] { "Màu chữ", "Tô sáng", "Nền trang", "Vẽ tay" }, choices);
+        Assert.EndsWith("[on mobile]", harness.Llm.Calls.Last().Last().Content);
+        var saved = await harness.Db.ChatMessages.SingleAsync(m => m.Role == "assistant");
+        Assert.DoesNotContain("[[ask", saved.Content);
+        Assert.DoesNotContain("[[guide", saved.Content);
+
+        // Invalid device hint is ignored cleanly
+        harness.Llm.Tokens = new[] { "Tap **B** [[guide:bold]]" };
+        await harness.Service.HandleAsync(
+            new ChatTurn("ask-sess-0002", "bold?", "en", null, "4.4.4.7", Bot: ChatBotIds.Chicken, WorkspaceCode: "demo1", Device: "evil-inject"),
+            harness.Output,
+            CancellationToken.None);
+        Assert.DoesNotContain("evil-inject", harness.Llm.Calls.Last().Last().Content);
+        Assert.DoesNotContain("[on ", harness.Llm.Calls.Last().Last().Content);
+    }
+
+    [Fact]
+    public async Task Chicken_uses_six_message_history_window()
+    {
+        var harness = new Harness();
+        for (int i = 1; i <= 4; i++)
+        {
+            await harness.Service.HandleAsync(
+                new ChatTurn("hist-sess-0001", $"q{i}", "en", null, "4.4.4.8", Bot: ChatBotIds.Chicken, WorkspaceCode: "demo1"),
+                harness.Output,
+                CancellationToken.None);
+        }
+        // System + 6 prior messages (q1,a1,q2,a2,q3,a3) + current user turn q4 = 8 messages
+        Assert.Equal(8, harness.Llm.Calls.Last().Count);
     }
 
     private sealed class EmptyHttpClientFactory : IHttpClientFactory

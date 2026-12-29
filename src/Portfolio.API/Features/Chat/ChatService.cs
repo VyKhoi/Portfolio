@@ -16,7 +16,8 @@ public record ChatTurn(
     string ClientIp,
     bool IsTest = false,
     string Bot = ChatBotIds.Sigma,
-    string? WorkspaceCode = null);
+    string? WorkspaceCode = null,
+    string? Device = null);
 
 /// <summary>Where a reply goes. Tokens are the answer; notices are system messages that are never stored.</summary>
 public interface IChatOutput
@@ -24,6 +25,7 @@ public interface IChatOutput
     Task TokenAsync(string text, CancellationToken cancellationToken);
     Task NoticeAsync(string text, CancellationToken cancellationToken);
     Task GuideAsync(string guideId, CancellationToken cancellationToken) => Task.CompletedTask;
+    Task ChoicesAsync(IReadOnlyList<string> choices, CancellationToken cancellationToken) => Task.CompletedTask;
 }
 
 public class ChatService
@@ -86,7 +88,8 @@ public class ChatService
         var (effectiveSessionId, userMessage) = await SaveUserMessageAsync(sessionId, bot, workspaceCode, message, turn.IsTest);
         var clock = Stopwatch.StartNew();
 
-        var result = await StreamModelAsync(effectiveSessionId, bot, userMessage, language, output, clock, cancellationToken);
+        var device = NormalizeDevice(turn.Device);
+        var result = await StreamModelAsync(effectiveSessionId, bot, userMessage, language, device, output, clock, cancellationToken);
 
         if (result.Text.Length == 0) return;
 
@@ -104,12 +107,20 @@ public class ChatService
         return clean;
     }
 
+    private static string? NormalizeDevice(string? raw)
+        => raw?.Trim().ToLowerInvariant() switch
+        {
+            "mobile" => "mobile",
+            "desktop" => "desktop",
+            _ => null,
+        };
+
     private sealed record ReplyResult(string Text, string Source, int? FirstTokenMs);
 
     private async Task<ReplyResult> StreamModelAsync(
-        string sessionId, string bot, ChatMessage userMessage, string language, IChatOutput output, Stopwatch clock, CancellationToken cancellationToken)
+        string sessionId, string bot, ChatMessage userMessage, string language, string? device, IChatOutput output, Stopwatch clock, CancellationToken cancellationToken)
     {
-        var messages = await BuildMessagesAsync(sessionId, bot, userMessage, language, cancellationToken);
+        var messages = await BuildMessagesAsync(sessionId, bot, userMessage, language, device, cancellationToken);
         var reqOptions = bot == ChatBotIds.Chicken
             ? new LlmRequestOptions(_options.ChickenNumCtx, _options.ChickenNumPredict)
             : null;
@@ -151,7 +162,11 @@ public class ChatService
                     reply.Append(tail);
                     await output.TokenAsync(tail, cancellationToken);
                 }
-                if (guideFilter.GuideId is { } guideId)
+                if (guideFilter.Choices.Count >= 2)
+                {
+                    await output.ChoicesAsync(guideFilter.Choices, cancellationToken);
+                }
+                else if (guideFilter.GuideId is { } guideId)
                 {
                     await output.GuideAsync(guideId, cancellationToken);
                 }
@@ -176,12 +191,13 @@ public class ChatService
         return new ReplyResult(reply.ToString().Trim(), SourceModel, firstTokenMs);
     }
 
-    private async Task<List<LlmMessage>> BuildMessagesAsync(string sessionId, string bot, ChatMessage userMessage, string pageLanguage, CancellationToken cancellationToken)
+    private async Task<List<LlmMessage>> BuildMessagesAsync(string sessionId, string bot, ChatMessage userMessage, string pageLanguage, string? device, CancellationToken cancellationToken)
     {
+        var historyLimit = bot == ChatBotIds.Chicken ? _options.ChickenHistoryMessages : _options.HistoryMessages;
         var history = await _db.ChatMessages.AsNoTracking()
             .Where(m => m.SessionId == sessionId && m.Id != userMessage.Id)
             .OrderByDescending(m => m.Id)
-            .Take(_options.HistoryMessages)
+            .Take(historyLimit)
             .OrderBy(m => m.Id)
             .Select(m => new LlmMessage(m.Role, m.Content))
             .ToListAsync(cancellationToken);
@@ -190,7 +206,8 @@ public class ChatService
         messages.AddRange(history);
         // Goes after the message so the long system prompt stays identical and cached
         var replyLanguage = _assets.Reply(bot, "replyLanguage", ChatLanguage.ForReplyForBot(bot, userMessage.Content, pageLanguage));
-        messages.Add(new LlmMessage("user", $"{userMessage.Content}\n\n{replyLanguage}"));
+        var hint = bot == ChatBotIds.Chicken && device != null ? $" [on {device}]" : string.Empty;
+        messages.Add(new LlmMessage("user", $"{userMessage.Content}\n\n{replyLanguage}{hint}"));
         return messages;
     }
 

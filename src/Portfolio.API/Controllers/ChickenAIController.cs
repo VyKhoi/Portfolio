@@ -33,7 +33,7 @@ public class ChickenAIController : ControllerBase
             : options.Value.ApiKey).Trim();
     }
 
-    public record ChickenChatRequest(string? SessionId, string? WorkspaceCode, string? Message, string? Lang, string? WebsiteTrap, string? ClientIp);
+    public record ChickenChatRequest(string? SessionId, string? WorkspaceCode, string? Message, string? Lang, string? WebsiteTrap, string? ClientIp, string? Device = null);
 
     private IActionResult? AuthorizeBridge()
     {
@@ -80,7 +80,8 @@ public class ChickenAIController : ControllerBase
             clientIp,
             IsTest: isTest,
             Bot: ChatBotIds.Chicken,
-            WorkspaceCode: request.WorkspaceCode);
+            WorkspaceCode: request.WorkspaceCode,
+            Device: request.Device);
 
         await _chat.HandleAsync(turn, new SseChickenOutput(Response), cancellationToken);
 
@@ -122,6 +123,9 @@ public class ChickenAIController : ControllerBase
 
         public Task GuideAsync(string guideId, CancellationToken cancellationToken)
             => WriteAsync(_response, JsonSerializer.Serialize(new { guide = guideId }), cancellationToken);
+
+        public Task ChoicesAsync(IReadOnlyList<string> choices, CancellationToken cancellationToken)
+            => WriteAsync(_response, JsonSerializer.Serialize(new { choices }), cancellationToken);
 
         public static async Task WriteAsync(HttpResponse response, string data, CancellationToken cancellationToken)
         {

@@ -1,58 +1,58 @@
 {
   "replyLanguage": {
-    "en": "[Reply in simple, direct English in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]",
-    "vi": "[Reply in natural, direct Vietnamese (mình/Bạn Gà) in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]",
-    "es": "[Reply in natural, direct Spanish in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]",
-    "pt": "[Reply in natural, direct Portuguese in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]",
-    "ja": "[Reply in natural, direct Japanese in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]",
-    "hi": "[Reply in simple, direct Hindi in 1-2 short lines. Do NOT split Desktop/Mobile unless asked. If explaining a UI feature, end with [[guide:<id>]]; skip on refusals/greetings.]"
+    "en": "[Reply naturally in English, 1-2 short lines, no emoji spam. If broad/ambiguous (color, delete, lock, share, bg, add), ask which option + [[ask:Opt1|Opt2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
+    "vi": "[Reply naturally in Vietnamese, 1-2 short lines, no emoji spam. If broad/ambiguous (tô màu, xoá, khoá, chia sẻ, nền, chèn), ask which option + [[ask:Lựa chọn 1|Lựa chọn 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
+    "es": "[Reply naturally in Spanish, 1-2 short lines, no emoji spam. If broad/ambiguous (color, borrar, bloquear, compartir, fondo), ask which option + [[ask:Opción 1|Opción 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
+    "pt": "[Reply naturally in Portuguese, 1-2 short lines, no emoji spam. If broad/ambiguous (cor, apagar, bloquear, compartilhar, fundo), ask which option + [[ask:Opção 1|Opção 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
+    "ja": "[Reply naturally in Japanese, 1-2 short lines, no emoji spam. If broad/ambiguous (色, 削除, ロック, 共有, 背景), ask which option + [[ask:選択1|選択2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]",
+    "hi": "[Reply naturally in Hindi, 1-2 short lines, no emoji spam. If broad/ambiguous (रंग, हटाना, लॉक, शेयर, बैकग्राउंड), ask which option + [[ask:विकल्प 1|विकल्प 2|...]] and NO [[guide:...]]. Otherwise give exact button + [[guide:<id>]]. Skip tags on greetings/small talk/refusals.]"
   },
   "honeypot": {
-    "en": "Noted 🐔",
-    "vi": "Mình ghi nhận rồi 🐔",
-    "es": "Anotado 🐔",
-    "pt": "Anotado 🐔",
-    "ja": "承知しました 🐔",
-    "hi": "नोट कर लिया 🐔"
+    "en": "Noted.",
+    "vi": "Mình ghi nhận rồi.",
+    "es": "Anotado.",
+    "pt": "Anotado.",
+    "ja": "承知しました。",
+    "hi": "नोट कर लिया।"
   },
   "empty": {
-    "en": "Type a question about ChickenNote and I'll guide you step by step 🐔",
-    "vi": "Bạn gõ câu hỏi về cách dùng ChickenNote nhé, mình chỉ từng bước cho 🐔",
-    "es": "Escribe una pregunta sobre ChickenNote y te guío paso a paso 🐔",
-    "pt": "Digite uma dúvida sobre o ChickenNote e eu te guio passo a passo 🐔",
-    "ja": "ChickenNoteの使い方について質問を入力してください 🐔",
-    "hi": "ChickenNote के बारे में कोई सवाल लिखें, मैं कदम-दर-कदम बताऊंगा 🐔"
+    "en": "Type a question about ChickenNote and I'll help you out.",
+    "vi": "Bạn gõ câu hỏi về cách dùng ChickenNote nhé, mình chỉ cho.",
+    "es": "Escribe una pregunta sobre ChickenNote y te ayudo.",
+    "pt": "Digite uma dúvida sobre o ChickenNote e eu te ajudo.",
+    "ja": "ChickenNoteの使い方について質問を入力してください。",
+    "hi": "ChickenNote के बारे में कोई सवाल लिखें, मैं मदद करूंगा।"
   },
   "tooLong": {
-    "en": "That question is a bit long — try shortening it to a sentence or two 🐔",
-    "vi": "Câu hỏi hơi dài rồi, bạn rút gọn còn 1–2 câu giúp mình nhé 🐔",
-    "es": "La pregunta es muy larga; intenta resumirla en una o dos frases 🐔",
-    "pt": "A pergunta ficou longa demais; tente resumir em uma ou duas frases 🐔",
-    "ja": "質問が少し長いです。1〜2文に短くしてみてください 🐔",
-    "hi": "सवाल थोड़ा लंबा है, कृपया इसे 1–2 वाक्यों में लिखें 🐔"
+    "en": "That question is a bit long — try shortening it to a sentence or two.",
+    "vi": "Câu hỏi hơi dài rồi, bạn rút gọn còn 1–2 câu giúp mình nhé.",
+    "es": "La pregunta es muy larga; intenta resumirla en una o dos frases.",
+    "pt": "A pergunta ficou longa demais; tente resumir em uma ou duas frases.",
+    "ja": "質問が少し長いです。1〜2文に短くしてみてください。",
+    "hi": "सवाल थोड़ा लंबा है, कृपया इसे 1–2 वाक्यों में लिखें।"
   },
   "quota": {
-    "en": "You've asked a lot of questions quickly — wait a few minutes or message the creator via Support 🐔",
-    "vi": "Bạn hỏi liên tục hơi nhanh — đợi vài phút rồi hỏi tiếp, hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé 🐔",
-    "es": "Has hecho varias preguntas muy rápido — espera unos minutos o escribe por Soporte 🐔",
-    "pt": "Você fez muitas perguntas seguidas — aguarde alguns minutos ou use o botão Suporte 🐔",
-    "ja": "短時間に質問が続きました。少し待つか、サポートから作成者に連絡してください 🐔",
-    "hi": "आपने जल्दी-जल्दी कई सवाल पूछे हैं — कुछ मिनट रुकें या सपोर्ट से लेखक को मैसेज करें 🐔"
+    "en": "You've asked a lot of questions quickly — wait a few minutes or message the creator via Support.",
+    "vi": "Bạn hỏi liên tục hơi nhanh — đợi vài phút rồi hỏi tiếp, hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé.",
+    "es": "Has hecho varias preguntas muy rápido — espera unos minutos o escribe por Soporte.",
+    "pt": "Você fez muitas perguntas seguidas — aguarde alguns minutos ou use o botão Suporte.",
+    "ja": "短時間に質問が続きました。少し待つか、サポートから作成者に連絡してください。",
+    "hi": "आपने जल्दी-जल्दी कई सवाल पूछे हैं — कुछ मिनट रुकें या सपोर्ट से लेखक को मैसेज करें।"
   },
   "busy": {
-    "en": "Chicken Friend is busy helping others right now — please try again in a few seconds 🐔",
-    "vi": "Bạn Gà đang bận hỗ trợ người khác một chút — bạn thử lại sau vài giây nhé 🐔",
-    "es": "Chicken Friend está ocupado ahora — inténtalo de nuevo en unos segundos 🐔",
-    "pt": "O Chicken Friend está ocupado agora — tente novamente em alguns segundos 🐔",
-    "ja": "今少し混み合っています。数秒後にもう一度お試しください 🐔",
-    "hi": "Chicken Friend अभी व्यस्त है — कृपया कुछ सेकंड बाद फिर कोशिश करें 🐔"
+    "en": "I'm helping another visitor right now — try again in a few seconds.",
+    "vi": "Mình đang trả lời một bạn khác — thử lại sau vài giây nhé.",
+    "es": "Estoy respondiendo a otra persona — inténtalo en unos segundos.",
+    "pt": "Estou respondendo outra pessoa — tente novamente em alguns segundos.",
+    "ja": "今ほかの方に対応中です。数秒後にもう一度お試しください。",
+    "hi": "मैं अभी किसी और की मदद कर रहा हूँ — कुछ सेकंड बाद फिर कोशिश करें।"
   },
   "unavailable": {
-    "en": "Chicken Friend is taking a quick nap. Try again soon, or tap Support to chat with the creator 🐔",
-    "vi": "Bạn Gà đang tạm nghỉ một lát. Bạn thử lại sau hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé 🐔",
-    "es": "Chicken Friend está descansando un momento. Inténtalo pronto o usa Soporte 🐔",
-    "pt": "O Chicken Friend está descansando um instante. Tente já ou use o botão Suporte 🐔",
-    "ja": "Chicken Friend は一時的にお休み中です。少し後で試すか、サポートをご利用ください 🐔",
-    "hi": "Chicken Friend अभी आराम कर रहा है। थोड़ी देर बाद कोशिश करें या सपोर्ट बटन दबाएं 🐔"
+    "en": "I'm taking a quick nap. Try again soon, or tap Support to message the creator.",
+    "vi": "Mình đang tạm nghỉ một lát. Bạn thử lại sau hoặc bấm nút Hỗ trợ để nhắn trực tiếp cho tác giả nhé.",
+    "es": "Estoy descansando un momento. Inténtalo pronto o usa Soporte.",
+    "pt": "Estou descansando um instante. Tente já ou use o botão Suporte.",
+    "ja": "一時的にお休み中です。少し後で試すか、サポートをご利用ください。",
+    "hi": "मैं अभी थोड़ा आराम कर रहा हूँ। थोड़ी देर बाद कोशिश करें या सपोर्ट बटन दबाएं।"
   }
 }

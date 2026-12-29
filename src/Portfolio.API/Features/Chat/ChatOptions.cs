@@ -8,6 +8,7 @@ public class ChatOptions
     public int MaxMessageLength { get; set; } = 350;
     public int ChickenMaxMessageLength { get; set; } = 600;
     public int HistoryMessages { get; set; } = 4;
+    public int ChickenHistoryMessages { get; set; } = 6;
     public int QuotaMessages { get; set; } = 15;
     public int QuotaWindowMinutes { get; set; } = 10;
     public int MaxConcurrentGenerations { get; set; } = 2;
